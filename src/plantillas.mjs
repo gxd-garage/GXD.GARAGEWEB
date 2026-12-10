@@ -246,7 +246,7 @@ function pie(sitio) {
   </div>
   <div class="footer-col">
     <h4>Servicios</h4>
-    <ul>${GRUPOS.map((g) => `<li><a href="${g.ruta}">${esc(g.nombre)}</a></li>`).join("")}<li><a href="/impresion-3d/#auto-a-medida">Piezas plásticas para autos</a></li><li><a href="/impresion-3d-talagante/">Impresión 3D en Talagante</a></li></ul>
+    <ul>${GRUPOS.map((g) => `<li><a href="${g.ruta}">${esc(g.nombre)}</a></li>`).join("")}<li><a href="/impresion-3d/#auto-a-medida">Piezas plásticas para autos</a></li><li><a href="/impresion-3d/laboratorio/">Gradillas de laboratorio</a></li><li><a href="/impresion-3d-talagante/">Impresión 3D en Talagante</a></li></ul>
   </div>
   <div class="footer-col">
     <h4>Sitio</h4>
@@ -775,7 +775,7 @@ ${heroInterior(items, "// impresión 3d", "Impresión", "3D",
     `Piezas plásticas para autos fabricadas a medida, productos en el color que elijas y piezas hechas a medida para toda ${esc(zona(sitio))}, desde ${esc(sitio.comuna)}. Todo impreso capa por capa y cotizado por WhatsApp.`,
     `<div class="hero-actions" style="margin-top:2.5rem"><a class="btn-primary" href="#auto-a-medida">Repuesto para mi auto</a><a class="btn-line" href="#${prods.length ? "productos" : "a-medida"}">Ver productos</a></div>`, OPC.banners["3d"])}
 <div class="subnav" role="navigation" aria-label="Secciones de Impresión 3D">
-  <div class="subnav-in">${secciones.map(([t, id, n]) => `<a href="#${id}" data-subnav="${id}">${n ? `<span>${n}</span>` : ""}${esc(t)}</a>`).join("")}</div>
+  <div class="subnav-in">${secciones.map(([t, id, n]) => `<a href="#${id}" data-subnav="${id}">${n ? `<span>${n}</span>` : ""}${esc(t)}</a>`).join("")}<a href="/impresion-3d/laboratorio/">Laboratorio →</a></div>
 </div>
 ${bloqueAuto(sitio, false, autos)}
 ${prods.length ? `<section id="productos" class="section-alt">
@@ -838,7 +838,7 @@ ${port.length ? `<section id="trabajos">
 <section class="section-alt">
   ${cabecera("// ¿algo distinto?", "¿No está", "lo que buscas?", "Lo diseñamos desde cero. Cuéntanos tu idea y te enviamos una propuesta.")}
   <div class="hero-actions fade-up"><a class="btn-primary" href="/cotizar/">Cotizar mi idea</a><a class="btn-wa" href="${waLink(sitio, "Hola GXD Garage, quiero cotizar una impresión 3D.")}" ${ext}>${WA}Escribir por WhatsApp</a></div>
-  <p class="fine fade-up" style="margin-top:2rem">¿Estás en la provincia de Talagante o en Melipilla? Mira cómo trabajamos con <a href="/impresion-3d-talagante/">impresión 3D en Talagante y alrededores</a>.</p>
+  <p class="fine fade-up" style="margin-top:2rem">¿Estás en la provincia de Talagante o en Melipilla? Mira cómo trabajamos con <a href="/impresion-3d-talagante/">impresión 3D en Talagante y alrededores</a>. ¿Equipas un laboratorio? Revisa nuestras <a href="/impresion-3d/laboratorio/">gradillas de laboratorio impresas en 3D</a>.</p>
 </section>`;
   return layout({
     sitio, ruta: g.ruta, actual: g.clave, titulo: `Impresión 3D en ${zona(sitio)}: repuestos plásticos para autos`,
@@ -1136,6 +1136,151 @@ ${bloquePreguntas(preguntas)}
     titulo: `Impresión 3D en ${sitio.comuna}, Peñaflor y Melipilla`,
     descripcion: `Taller de impresión 3D en ${sitio.comuna}: repuestos, emblemas, letreros y prototipos para Peñaflor, Padre Hurtado, Isla de Maipo y Melipilla. Cotiza por WhatsApp.`,
     jsonld: [ldMigas(sitio, items), ldNegocio(sitio), ldPreguntas(preguntas)], cuerpo,
+  });
+}
+
+// ---------- línea laboratorio: gradillas y accesorios impresos en 3D ----------
+const GUIA_LAB = [
+  ["Microtubos tipo Eppendorf (0,2 · 0,6 · 1,5 · 2 mL)", ["03", "06", "05"]],
+  ["Microtubos en baño de hielo", ["08"]],
+  ["Tubos cónicos tipo Falcon de 15 mL", ["06", "05", "12"]],
+  ["Tubos cónicos tipo Falcon de 50 mL", ["04", "05", "06", "13", "01"]],
+  ["Tubos tipo Eppendorf de 5 mL", ["10"]],
+  ["Tubos de ensayo y material de vidrio (secado)", ["02"]],
+  ["Micropipetas", ["11"]],
+  ["Hojas de bisturí N°4", ["07"]],
+  ["Abrir microtubos sin tocar la tapa", ["09"]],
+];
+const clp = (n) => "$" + Number(n).toLocaleString("es-CL").replace(/,/g, ".");
+export function paginaLaboratorio({ sitio, lab }) {
+  const ruta = "/impresion-3d/laboratorio/";
+  const base = sitio.url.replace(/\/$/, "");
+  const items = [["Inicio", "/"], ["Impresión 3D", "/impresion-3d/"], ["Laboratorio", null]];
+  const prods = lab.productos;
+  const precios = lab.mostrar_precios !== false;
+  const msgBase = "Hola GXD Garage, vengo del catálogo de laboratorio y quiero cotizar";
+  const desde = (x) => Math.min(...x.precios.map((q) => q.con_iva));
+  const grupos = [...new Set(prods.map((x) => x.grupo))];
+  const tarjeta = (x) => `<article class="product-card lab-card fade-up" id="ref-${x.ref}" data-sub="${esc(slug(x.grupo))}" data-q="${esc([x.ref, x.nombre, x.grupo, x.para, x.descripcion].join(" ").toLowerCase())}">
+  <div class="product-img lab-img"><img ${foto(x.imagen, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="Render de referencia: ${esc(x.nombre)}, impresión 3D para ${esc(x.para)}" loading="lazy" decoding="async"><span class="lab-ref">REF ${x.ref}</span></div>
+  <div class="product-body">
+    <span class="product-cat">${esc(x.grupo)} · REF ${x.ref}</span>
+    <h3 class="product-name">${esc(x.nombre)}</h3>
+    <p class="product-desc">${esc(x.descripcion)}</p>
+    <dl class="lab-spec"><dt>Para</dt><dd>${esc(x.para)}</dd><dt>Medidas</dt><dd>${esc(x.medidas)}</dd><dt>Incluye</dt><dd>${esc(x.incluye)}</dd><dt>Material</dt><dd>${esc(x.material)}</dd></dl>
+    <p class="lab-nota">Imagen de referencia · color a elección</p>
+  </div>
+  <div class="product-footer">
+    ${precios ? `<span class="product-price">${clp(desde(x))}<small> c/IVA</small></span>` : `<span class="product-price cot">A cotizar</span>`}
+    <a class="btn-wa-product" href="${waLink(sitio, `${msgBase}: *REF ${x.ref} ${x.nombre}*\n\nCantidad:\nMaterial (PLA o PETG):`)}" ${ext}>${WA}Pedir</a>
+  </div>
+</article>`;
+  const rango = (f) => { const v = prods.filter(f).map(desde); return v.length ? [Math.min(...v), Math.max(...v)] : null; };
+  const rG = rango((x) => x.grupo === "Gradillas");
+  const preguntas = [
+    { pregunta: "¿Dónde comprar gradillas de laboratorio en Santiago?", respuesta: `${sitio.nombre} fabrica gradillas, racks y soportes de laboratorio impresos en 3D en su taller de ${sitio.comuna}, ${sitio.region}. Se cotizan por WhatsApp con la referencia del catálogo. ${entrega(sitio)}` },
+    ...(precios && rG ? [{ pregunta: "¿Cuánto cuesta una gradilla de laboratorio impresa en 3D?", respuesta: `En PLA, las gradillas van de ${clp(rG[0])} a ${clp(rG[1])} con IVA, los soportes individuales para tubos cónicos desde ${clp(Math.min(...prods.map(desde)))} y el secador de material de vidrio ${clp(desde(prods.find((x) => x.ref === "02") || prods[0]))}. En PETG cuestan un poco más. Todos los precios, con y sin IVA, están en la [tabla de precios](#precios-lab).` }] : []),
+    { pregunta: "¿Sirven para tubos tipo Eppendorf y Falcon de otras marcas?", respuesta: "Están pensadas para microtubos tipo Eppendorf (0,2; 0,6; 1,5 y 2 mL) y tubos cónicos tipo Falcon (15 y 50 mL) de medidas estándar. Si tus tubos son de otra marca con un diámetro distinto, mándanos la medida y te decimos si calzan o la ajustamos." },
+    { pregunta: "¿Las gradillas impresas en 3D se pueden autoclavar?", respuesta: "No. Ninguna pieza impresa en FDM soporta el autoclave a 121 °C, y no salen estériles. Como referencia, el PLA se ablanda sobre unos 55 °C, el PETG aguanta uso continuo hasta unos 70 °C y el ABS+ hasta unos 85 °C. Se limpian con agua y detergente suave o con alcohol al 70 %." },
+    { pregunta: "¿Qué material conviene para el laboratorio?", respuesta: "PETG para racks que van al hielo, piezas que se lavan seguido y uso intensivo: es más tenaz que el PLA y resiste mejor alcoholes, soluciones acuosas y ácidos y bases diluidos. PLA para gradillas de mesón a temperatura ambiente; es el más económico. ABS+ para herramientas de uso diario, como los abridores de microtubos." },
+    { pregunta: "¿Puedo comprar con factura?", respuesta: "Sí. El catálogo muestra cada precio con IVA y neto (sin IVA), para que puedas cotizar con factura. Indícalo al escribirnos." },
+    { pregunta: "¿De qué colores las hacen?", respuesta: "Depende del stock de filamento del momento. Al cotizar te decimos qué colores hay. Las imágenes muestran cada pieza en un tono claro solo para que se vean los detalles." },
+    { pregunta: "¿Hacen gradillas a medida?", respuesta: "Sí. Si tu tubo, tu equipo o tu mesón necesitan otra medida, mándanos las medidas o una foto y te cotizamos primero el diseño y después la impresión. Ver también [cómo cotizamos](/cotizar/)." },
+    { pregunta: "¿Cuánto demoran?", respuesta: "Fabricamos cada pieza a pedido. El plazo se confirma en la cotización, según la cantidad y el material." },
+    { pregunta: "¿Hacen envíos?", respuesta: entrega(sitio) },
+    { pregunta: "¿Tienen precio por mayor?", respuesta: "Sí. Si necesitas varias unidades del mismo producto o equipar un laboratorio completo, pídenos precio por mayor al cotizar. Los soportes para tubos Falcon tienen además precio por lote de 4, 6 y 8 unidades." },
+  ];
+  const tabla = `<div class="mat-tabla lab-tabla fade-up">
+    <table>
+      <caption class="sr-only">Precios de las gradillas y accesorios de laboratorio impresos en 3D</caption>
+      <thead><tr><th scope="col">REF</th><th scope="col">Producto</th><th scope="col">Para</th><th scope="col">Medidas aprox.</th><th scope="col">Material base c/IVA</th><th scope="col">PETG c/IVA</th></tr></thead>
+      <tbody>${prods.map((x) => { const b = x.precios[0], g = x.precios.find((q) => q.material === "PETG"); return `<tr><th scope="row"><a href="#ref-${x.ref}">${x.ref}</a></th><td>${esc(x.nombre)}</td><td>${esc(x.para)}</td><td>${esc(x.medidas)}</td><td>${clp(b.con_iva)} <span class="lab-neto">${esc(b.material)} · neto ${clp(b.neto)}</span></td><td>${g ? `${clp(g.con_iva)} <span class="lab-neto">neto ${clp(g.neto)}</span>` : "—"}</td></tr>`; }).join("")}</tbody>
+    </table>
+  </div>
+  <p class="fine fade-up" style="margin-top:1.5rem">Precios por unidad en pesos chilenos, vigentes hasta el ${esc(lab.vigencia)} o hasta nuevo aviso. Soportes Falcon (REF 12 y 13) por lote en PLA: 4 u. ${clp(6990)}, 6 u. ${clp(9990)} y 8 u. ${clp(11990)}, con IVA. Medidas aproximadas (±1 mm).</p>`;
+  const cuerpo = `
+${heroInterior(items, "// línea laboratorio", "Gradillas de laboratorio", "impresas en 3D",
+    `Gradillas, racks, soportes y accesorios para tubos Eppendorf y Falcon, impresos en 3D en nuestro taller de ${esc(sitio.comuna)}. 13 productos en PLA o PETG, ${precios ? "con precio con y sin IVA, " : ""}y despacho a toda ${esc(zona(sitio))} y regiones.`,
+    `<div class="hero-actions" style="margin-top:2.5rem"><a class="btn-primary" href="${lab.pdf}" download>Descargar catálogo PDF</a><a class="btn-wa" href="${waLink(sitio, msgBase + ".")}" ${ext}>${WA}Cotizar por WhatsApp</a></div>`)}
+<section>
+  ${cabecera("// en corto", "¿Qué fabricamos", "para tu laboratorio?", `${esc(sitio.nombre)} fabrica en ${esc(sitio.comuna)} gradillas para microtubos (tipo Eppendorf de 0,2 a 2 mL), gradillas para tubos cónicos de centrífuga (tipo Falcon de 15 y 50 mL), racks para baño de hielo, soportes, cajas y herramientas, impresos en 3D en PLA o PETG${precios ? `, desde ${clp(Math.min(...prods.map(desde)))} con IVA` : ""}. Cada pieza se hace a pedido: escríbenos con la referencia (REF) y la cantidad, y te confirmamos color, plazo y total.`)}
+  <div class="zona-grid fade-up">
+    <div class="zona-item"><h3>13 productos</h3><p>Gradillas, racks para hielo, secador de material de vidrio, soportes, cajas y herramientas.</p></div>
+    <div class="zona-item"><h3>PLA o PETG</h3><p>Cada producto en su material base y en PETG, más tenaz y resistente a lavados y frío.</p></div>
+    <div class="zona-item"><h3>Con factura</h3><p>Precios con IVA y neto${precios ? "" : " al cotizar"}. Precio por mayor si equipas un laboratorio completo.</p></div>
+    <div class="zona-item"><h3>No estériles</h3><p>No son autoclavables ni reemplazan al plástico inyectado de grado laboratorio. Ver <a href="#materiales-lab">materiales</a>.</p></div>
+  </div>
+</section>
+<section id="guia-lab">
+  ${cabecera("// guía rápida", "¿Qué gradilla", "necesito?", "Busca tu tubo y mira qué referencias le sirven.")}
+  <div class="mat-tabla lab-tabla fade-up">
+    <table>
+      <caption class="sr-only">Qué gradilla o soporte sirve para cada tipo de tubo</caption>
+      <thead><tr><th scope="col">Tu tubo o uso</th><th scope="col">Referencias</th></tr></thead>
+      <tbody>${GUIA_LAB.map(([t, refs]) => `<tr><th scope="row">${esc(t)}</th><td>${refs.filter((r) => prods.some((x) => x.ref === r)).map((r) => `<a href="#ref-${r}">REF ${r}</a> ${esc(prods.find((x) => x.ref === r).nombre)}`).join("<br>")}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>
+  <div class="mat-extra">
+    <div class="mat-col fade-up">
+      <h3 class="mat-h">¿Por qué una gradilla impresa en 3D?</h3>
+      <ol class="mat-regla">
+        <li><b>Varios formatos en una pieza:</b> microtubos y tubos cónicos juntos, como en la REF 05 y la REF 06.</li>
+        <li><b>A la medida:</b> la adaptamos a tu tubo, tu equipo o el espacio de tu mesón.</li>
+        <li><b>Por colores:</b> puedes separar procesos o usuarios por color, según el stock del momento.</li>
+        <li><b>Hecha en Chile:</b> fabricada en ${esc(sitio.comuna)}, sin esperar una importación.</li>
+      </ol>
+    </div>
+    <div class="mat-col fade-up">
+      <h3 class="mat-h">¿Cuándo no conviene?</h3>
+      <p>Si la gradilla tiene que ir al autoclave, ser estéril o usarse con solventes orgánicos fuertes, conviene una de polipropileno inyectado de grado laboratorio. Las nuestras son para el mesón, el hielo y el orden del día a día. Lo explicamos en <a href="#materiales-lab">materiales</a>.</p>
+      <p class="fine" style="margin-top:1rem">Eppendorf y Falcon son marcas de sus respectivos dueños. Nuestras piezas están pensadas para tubos de esos formatos; no son productos de esas marcas.</p>
+    </div>
+  </div>
+</section>
+<section id="productos-lab" class="section-alt">
+  ${cabecera("// 13 productos", "Catálogo", "laboratorio", "Imágenes de referencia: cada pieza se imprime en el color que esté disponible al cotizar.")}
+  <div class="tienda-bar fade-up">
+    <div class="filter-row chips" role="group" aria-label="Filtrar por tipo de producto">
+      <button class="filter-btn active" type="button" data-sub="" aria-pressed="true">Todo <span class="n">${prods.length}</span></button>
+      ${grupos.map((g) => `<button class="filter-btn" type="button" data-sub="${esc(slug(g))}" aria-pressed="false">${esc(g)} <span class="n">${prods.filter((x) => x.grupo === g).length}</span></button>`).join("")}
+    </div>
+  </div>
+  <div class="catalog-panel active" data-tienda>${prods.map(tarjeta).join("")}</div>
+</section>
+${precios ? `<section id="precios-lab">
+  ${cabecera("// tabla de precios", "Precios", "con y sin IVA", "Los 13 productos en una tabla, por referencia.")}
+  ${tabla}
+</section>` : ""}
+<section id="materiales-lab" class="section-alt">
+  ${cabecera("// materiales", "Qué material", "elegir", "Todo se imprime en FDM, capa por capa. Así se comportan en el laboratorio los tres materiales de la línea.")}
+  <div class="services-grid">
+    <article class="service-card fade-up"><div class="service-num">PLA</div><h3 class="service-name">Base</h3><p class="service-desc">Rígido, con muy buen detalle y el más económico. Se ablanda sobre unos 55 °C: lejos de baños termorregulados y estufas. Ideal para gradillas de mesón a temperatura ambiente.</p></article>
+    <article class="service-card fade-up"><div class="service-num">PETG</div><h3 class="service-name">Recomendado</h3><p class="service-desc">Más tenaz y con mejor resistencia química. Uso continuo hasta unos 70 °C y no se vuelve tan frágil en hielo ni con lavados frecuentes. Ideal para racks para hielo y uso intensivo.</p></article>
+    <article class="service-card fade-up"><div class="service-num">ABS+</div><h3 class="service-name">Herramientas</h3><p class="service-desc">Tenaz, aguanta golpes y esfuerzo repetido. Uso hasta unos 85 °C. Lo atacan la acetona y otros solventes. Ideal para los abridores de microtubos.</p></article>
+  </div>
+  <p class="fine fade-up" style="margin-top:2rem"><b>Lo que no hacemos:</b> piezas estériles, autoclavables a 121 °C o para uso con solventes orgánicos fuertes (acetona, cloroformo, diclorometano) sin consultarlo antes. Para otros materiales técnicos, mira los <a href="/impresion-3d/#materiales">materiales de impresión 3D</a>.</p>
+</section>
+${bloquePreguntas(preguntas)}
+<section class="section-alt">
+  ${cabecera("// a medida", "¿No está", "lo que buscas?", "Diseñamos gradillas y soportes para tus tubos, tu equipo o el espacio de tu mesón. Mándanos las medidas o una foto.")}
+  <div class="hero-actions fade-up"><a class="btn-wa" href="${waLink(sitio, "Hola GXD Garage, necesito una gradilla o soporte de laboratorio a medida.")}" ${ext}>${WA}Cotizar a medida</a><a class="btn-line" href="${lab.pdf}" download>Descargar catálogo PDF</a></div>
+</section>`;
+  const ldProductos = {
+    "@context": "https://schema.org", "@type": "ItemList", name: "Gradillas y accesorios de laboratorio impresos en 3D",
+    itemListElement: prods.map((x, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: {
+        "@type": "Product", name: x.nombre, sku: `GXD-LAB-${x.ref}`, description: `${x.descripcion} Para: ${x.para}. Medidas aprox.: ${x.medidas}.`,
+        image: base + x.imagen, brand: { "@type": "Brand", name: sitio.nombre }, url: `${base}${ruta}#ref-${x.ref}`,
+        ...(precios ? { offers: { "@type": "Offer", priceCurrency: "CLP", price: desde(x), priceValidUntil: "2027-03-31", availability: "https://schema.org/MadeToOrder", seller: { "@id": base + "/#negocio" } } } : {}),
+      },
+    })),
+  };
+  return layout({
+    sitio, ruta, actual: "3d", imagen: "/media/lab-compartir.jpg",
+    titulo: "Gradillas de laboratorio impresas en 3D",
+    descripcion: `Gradillas para microtubos y tubos Falcon, racks y soportes de laboratorio impresos en 3D en ${sitio.comuna}. 13 productos en PLA o PETG${precios ? `, desde ${clp(Math.min(...prods.map(desde)))}` : ""}.`,
+    jsonld: [ldMigas(sitio, items), ldProductos, ldPreguntas(preguntas)], cuerpo,
   });
 }
 

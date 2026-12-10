@@ -293,6 +293,8 @@ if (casos.length) {
   }
 }
 escribir("impresion-3d-talagante/index.html", T.paginaLocal({ sitio, productos, portafolio }), true);
+const lab = JSON.parse(fs.readFileSync(path.join(RAIZ, "contenido/laboratorio.json"), "utf8"));
+escribir("impresion-3d/laboratorio/index.html", T.paginaLaboratorio({ sitio, lab }), true, undefined, lab.productos.map((x) => x.imagen));
 const categorias = T.CATEGORIAS_BLOG;
 escribir("blog/index.html", T.paginaBlog({ sitio, posts, categorias }), true, posts[0]?.fecha || hoy);
 for (const c of categorias) {
@@ -324,7 +326,9 @@ fs.writeFileSync(path.join(SALIDA, "llms.txt"), [
   "## Servicios",
   ...T.GRUPOS.map((g) => linea(g.nombre, g.ruta)),
   linea("Materiales de impresión 3D (PLA, PETG, ABS, ASA, TPU y versiones +/CF)", "/impresion-3d/#materiales"),
-  linea("Impresión 3D en Talagante", "/impresion-3d-talagante/"), "",
+  linea("Impresión 3D en Talagante", "/impresion-3d-talagante/"),
+  linea("Gradillas y accesorios de laboratorio impresos en 3D", "/impresion-3d/laboratorio/", "13 productos para microtubos tipo Eppendorf y tubos cónicos tipo Falcon, en PLA o PETG, con precios con y sin IVA"),
+  linea("Catálogo PDF de la línea laboratorio", "/media/catalogo-gradillas-laboratorio-gxd-2026.pdf"), "",
   "## Productos",
   ...productos.map((p) => linea(p.titulo, T.urlProducto(p), p.resumen)), "",
   ...(casos.length ? ["## Casos reales", ...casos.map((c) => linea(c.titulo, `/casos/${c.slug}/`, c.resumen)), ""] : []),

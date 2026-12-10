@@ -1160,3 +1160,17 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
 /* Aviso de qué NO hacemos en repuestos (filtra consultas de repuestos de tienda) */
 .auto-no { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 2px solid var(--white); background: rgba(255,255,255,0.03); font-size: 0.82rem; line-height: 1.7; color: var(--text, #c9c9c2); }
 .auto-no b { color: var(--white); }
+
+/* línea laboratorio */
+.lab-img { background: radial-gradient(ellipse at 50% 45%, rgba(245,245,240,0.08), rgba(245,245,240,0) 65%), var(--mid); }
+.lab-img img { object-fit: contain; padding: 1.4rem 1.6rem 1.8rem; filter: drop-shadow(0 12px 16px rgba(0,0,0,0.5)); }
+.product-card:hover .lab-img img { transform: scale(1.03); }
+.lab-ref { position: absolute; left: 0.9rem; top: 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--white); background: rgba(10,10,10,0.7); border: 1px solid var(--border); padding: 0.2rem 0.5rem; }
+.lab-spec { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; margin-top: 0.9rem; font-size: 0.82rem; }
+.lab-spec dt { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); padding-top: 0.15rem; }
+.lab-spec dd { color: var(--white); }
+.lab-nota { margin-top: 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.product-price small { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--dim); }
+.lab-tabla td, .lab-tabla th { white-space: normal; }
+.lab-tabla th[scope="row"] a { color: var(--white); }
+.lab-neto { display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--dim); }

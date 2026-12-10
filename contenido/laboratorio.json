@@ -1,0 +1,340 @@
+{
+  "mostrar_precios": true,
+  "pdf": "/media/catalogo-gradillas-laboratorio-gxd-2026.pdf",
+  "vigencia": "31 de marzo de 2027",
+  "productos": [
+    {
+      "ref": "06",
+      "nombre": "Gradilla multiformato",
+      "grupo": "Gradillas",
+      "descripcion": "La gradilla más completa de la línea. Reúne en una sola base perforaciones para microtubos de todos los tamaños y cavidades amplias para tubos cónicos.",
+      "para": "Eppendorf 2 · 1,5 · 0,6 · 0,2 mL · Falcon 15 y 50 mL",
+      "medidas": "195 × 166 × 37 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 34990,
+          "neto": 29403
+        },
+        {
+          "material": "PETG",
+          "con_iva": 39990,
+          "neto": 33605
+        }
+      ],
+      "imagen": "/media/lab-ref06.png"
+    },
+    {
+      "ref": "03",
+      "nombre": "Gradilla para microtubos",
+      "grupo": "Gradillas",
+      "descripcion": "Base con perforaciones de distintos diámetros para tener microtubos de varios tamaños ordenados en el mismo mesón.",
+      "para": "Eppendorf 2 · 1,5 · 0,6 · 0,2 mL",
+      "medidas": "182 × 94 × 25 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 22990,
+          "neto": 19319
+        },
+        {
+          "material": "PETG",
+          "con_iva": 25990,
+          "neto": 21840
+        }
+      ],
+      "imagen": "/media/lab-ref03.png"
+    },
+    {
+      "ref": "05",
+      "nombre": "Gradilla mixta Eppendorf y Falcon",
+      "grupo": "Gradillas",
+      "descripcion": "Microtubos, 2 tubos Falcon de 50 mL y 3 de 15 mL en una sola pieza. Pensada para tener a mano todo el proceso de una muestra.",
+      "para": "Eppendorf 2 · 1,5 · 0,6 · 0,2 mL · 2 Falcon 50 mL · 3 Falcon 15 mL",
+      "medidas": "179 × 86 × 35 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 15990,
+          "neto": 13437
+        },
+        {
+          "material": "PETG",
+          "con_iva": 18990,
+          "neto": 15958
+        }
+      ],
+      "imagen": "/media/lab-ref05.png"
+    },
+    {
+      "ref": "04",
+      "nombre": "Gradilla para tubos Falcon",
+      "grupo": "Gradillas",
+      "descripcion": "Cinco cunas para tubos Falcon de 50 mL que evitan que rueden, más perforaciones para microtubos en el borde.",
+      "para": "5 Falcon 50 mL · microtubos Eppendorf",
+      "medidas": "179 × 86 × 35 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 16990,
+          "neto": 14277
+        },
+        {
+          "material": "PETG",
+          "con_iva": 18990,
+          "neto": 15958
+        }
+      ],
+      "imagen": "/media/lab-ref04.png"
+    },
+    {
+      "ref": "08",
+      "nombre": "Rack para baño de hielo",
+      "grupo": "Racks y secado",
+      "descripcion": "Rack con patas que se apoya dentro de una cubeta con hielo. 40 posiciones con filas A–E y columnas 1–8 marcadas para no perder el orden de las muestras.",
+      "para": "40 microtubos Eppendorf",
+      "medidas": "171 × 116 × 45 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 6990,
+          "neto": 5874
+        },
+        {
+          "material": "PETG",
+          "con_iva": 7990,
+          "neto": 6714
+        }
+      ],
+      "imagen": "/media/lab-ref08.png"
+    },
+    {
+      "ref": "02",
+      "nombre": "Secador de material de vidrio",
+      "grupo": "Racks y secado",
+      "descripcion": "Panel de varillas para dejar escurrir y secar tubos y material de vidrio después del lavado.",
+      "para": "Tubos de ensayo y material de vidrio",
+      "medidas": "234 × 104 × 65 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 45990,
+          "neto": 38647
+        },
+        {
+          "material": "PETG",
+          "con_iva": 51990,
+          "neto": 43689
+        }
+      ],
+      "imagen": "/media/lab-ref02.png"
+    },
+    {
+      "ref": "12",
+      "nombre": "Soporte para tubo Falcon 15 mL",
+      "grupo": "Soportes",
+      "descripcion": "Trípode individual que deja un tubo cónico de pie y estable sobre el mesón.",
+      "para": "1 Falcon 15 mL",
+      "medidas": "65 × 57 × 40 mm",
+      "incluye": "1 unidad",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 1990,
+          "neto": 1672
+        },
+        {
+          "material": "PETG",
+          "con_iva": 1990,
+          "neto": 1672
+        }
+      ],
+      "lotes": [
+        {
+          "cantidad": "Lote 4 u.",
+          "con_iva": 6990,
+          "neto": 5874
+        },
+        {
+          "cantidad": "Lote 6 u.",
+          "con_iva": 9990,
+          "neto": 8395
+        },
+        {
+          "cantidad": "Lote 8 u.",
+          "con_iva": 11990,
+          "neto": 10076
+        }
+      ],
+      "imagen": "/media/lab-ref12.png"
+    },
+    {
+      "ref": "13",
+      "nombre": "Soporte para tubo Falcon 50 mL",
+      "grupo": "Soportes",
+      "descripcion": "Trípode individual que deja un tubo cónico de pie y estable sobre el mesón.",
+      "para": "1 Falcon 50 mL",
+      "medidas": "66 × 58 × 40 mm",
+      "incluye": "1 unidad",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 1990,
+          "neto": 1672
+        },
+        {
+          "material": "PETG",
+          "con_iva": 2990,
+          "neto": 2513
+        }
+      ],
+      "lotes": [
+        {
+          "cantidad": "Lote 4 u.",
+          "con_iva": 6990,
+          "neto": 5874
+        },
+        {
+          "cantidad": "Lote 6 u.",
+          "con_iva": 9990,
+          "neto": 8395
+        },
+        {
+          "cantidad": "Lote 8 u.",
+          "con_iva": 11990,
+          "neto": 10076
+        }
+      ],
+      "imagen": "/media/lab-ref13.png"
+    },
+    {
+      "ref": "10",
+      "nombre": "Caja para tubos Eppendorf 5 mL",
+      "grupo": "Almacenamiento y protección",
+      "descripcion": "Caja con tapa para guardar y transportar tubos de 5 mL. Se imprime en dos piezas: caja y tapa.",
+      "para": "Tubos Eppendorf 5 mL",
+      "medidas": "136 × 120 × 65 mm",
+      "incluye": "Caja + tapa",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 28990,
+          "neto": 24361
+        },
+        {
+          "material": "PETG",
+          "con_iva": 32990,
+          "neto": 27723
+        }
+      ],
+      "imagen": "/media/lab-ref10.png"
+    },
+    {
+      "ref": "01",
+      "nombre": "Cubierta fotoprotectora Falcon 50 mL",
+      "grupo": "Almacenamiento y protección",
+      "descripcion": "Cubre tubos Falcon de 50 mL que contienen reactivos fotosensibles y los protege de la luz. Recomendamos imprimirla en un color oscuro y opaco.",
+      "para": "1 Falcon 50 mL",
+      "medidas": "36 × 36 × 117 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 3990,
+          "neto": 3353
+        },
+        {
+          "material": "PETG",
+          "con_iva": 4990,
+          "neto": 4193
+        }
+      ],
+      "imagen": "/media/lab-ref01.png"
+    },
+    {
+      "ref": "11",
+      "nombre": "Soporte de pared para micropipetas",
+      "grupo": "Mesón e instrumental",
+      "descripcion": "Se fija a la pared y deja tres micropipetas colgadas, verticales y a mano.",
+      "para": "3 micropipetas",
+      "medidas": "124 × 45 × 73 mm",
+      "incluye": "1 pieza",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 5990,
+          "neto": 5034
+        },
+        {
+          "material": "PETG",
+          "con_iva": 6990,
+          "neto": 5874
+        }
+      ],
+      "imagen": "/media/lab-ref11.png"
+    },
+    {
+      "ref": "07",
+      "nombre": "Mango de bisturí con tapa",
+      "grupo": "Mesón e instrumental",
+      "descripcion": "Mango con tapa protectora para la hoja. Se vende como set de mango + tapa.",
+      "para": "Hojas de bisturí N°4",
+      "medidas": "Mango 114 × 12 × 9 mm · tapa 65 × 13 × 7 mm",
+      "incluye": "Set: mango + tapa",
+      "material": "PLA · opción PETG",
+      "precios": [
+        {
+          "material": "PLA",
+          "con_iva": 1990,
+          "neto": 1672
+        },
+        {
+          "material": "PETG",
+          "con_iva": 1990,
+          "neto": 1672
+        }
+      ],
+      "imagen": "/media/lab-ref07.png"
+    },
+    {
+      "ref": "09",
+      "nombre": "Set de abridores de microtubos",
+      "grupo": "Mesón e instrumental",
+      "descripcion": "Siete abridores para destapar microtubos sin tocar la tapa con los dedos. Impresos en ABS+, más tenaz para el uso repetido.",
+      "para": "Microtubos Eppendorf",
+      "medidas": "7 piezas, la mayor de 99 mm",
+      "incluye": "Set de 7 abridores",
+      "material": "ABS+",
+      "precios": [
+        {
+          "material": "ABS+",
+          "con_iva": 8990,
+          "neto": 7555
+        },
+        {
+          "material": "PETG",
+          "con_iva": 10990,
+          "neto": 9235
+        }
+      ],
+      "imagen": "/media/lab-ref09.png"
+    }
+  ]
+}
