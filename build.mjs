@@ -329,6 +329,34 @@ fs.writeFileSync(path.join(SALIDA, "sitemap.xml"),
   // fecha solo donde es real (artículos); las fotos van para que aparezcan en Google Imágenes
   paginas.map((p) => `  <url><loc>${base}${p.loc}</loc>${p.lastmod ? `<lastmod>${T.fechaISO(p.lastmod)}</lastmod>` : ""}${[...new Set(p.imagenes)].map((i) => `<image:image><image:loc>${T.esc(base + encodeURI(decodeURI(i)))}</image:loc></image:image>`).join("")}</url>`).join("\n") +
   `\n</urlset>\n`);
+// ---------- seguridad ----------
+// CSP: solo se carga código y estilos del propio sitio, Google Fonts y Cloudflare (Web Analytics).
+// El único script en línea se autoriza por su hash, que se recalcula en cada build.
+{
+  const { createHash } = await import("node:crypto");
+  const hash = createHash("sha256").update(T.scriptInicial(sitio)).digest("base64");
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' 'sha256-${hash}' https://static.cloudflareinsights.com`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob:",
+    "connect-src 'self' https://cloudflareinsights.com",
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "form-action 'self' https://wa.me https://api.whatsapp.com",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+  const cab = path.join(SALIDA, "_headers");
+  const actual = fs.existsSync(cab) ? fs.readFileSync(cab, "utf8") : "/*\n";
+  fs.writeFileSync(cab, actual.replace(/^\/\*\n/m, `/*\n  Content-Security-Policy: ${csp}\n`));
+  // security.txt (RFC 9116): a quién avisar si alguien encuentra una falla; vence en un año y se renueva con cada build
+  const vence = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d{3}Z$/, ".000Z");
+  fs.mkdirSync(path.join(SALIDA, ".well-known"), { recursive: true });
+  fs.writeFileSync(path.join(SALIDA, ".well-known", "security.txt"),
+    `Contact: mailto:${sitio.correo || "gxd.garage@gmail.com"}\nContact: https://wa.me/${sitio.whatsapp}\nExpires: ${vence}\nPreferred-Languages: es, en\nCanonical: ${base}/.well-known/security.txt\nPolicy: ${base}/privacidad/\n`);
+}
 fs.writeFileSync(path.join(SALIDA, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 // llms.txt: resumen del negocio y sus páginas clave para asistentes de IA (formato propuesto en llmstxt.org)
 const linea = (titulo, url, desc) => `- [${titulo}](${base}${url})${desc ? `: ${desc}` : ""}`;

@@ -138,6 +138,9 @@ const ICONO_CONTACTO = {
 };
 
 // ---------- estructura común ----------
+// Único script en línea del sitio. build.mjs calcula su hash para la política de seguridad de contenido (CSP).
+export const scriptInicial = (sitio) => `document.documentElement.classList.add("js");window.GXD_WA=${JSON.stringify(sitio.whatsapp)};`;
+
 export function layout({ sitio, titulo, descripcion, ruta, imagen, tipo = "website", jsonld = [], actual = "", cuerpo, noindex = false, flotante = true }) {
   const base = sitio.url.replace(/\/$/, "");
   const url = base + ruta;
@@ -170,7 +173,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/estilos.css?v=${VERSION}">
-<script>document.documentElement.classList.add("js");window.GXD_WA=${JSON.stringify(sitio.whatsapp)};</script>
+<script>${scriptInicial(sitio)}</script>
 <script src="/sitio.js?v=${VERSION}" defer></script>
 <script src="/cotizacion.js?v=${VERSION}" defer></script>
 ${sitio.google_verificacion ? `<meta name="google-site-verification" content="${esc(sitio.google_verificacion)}">` : ""}
