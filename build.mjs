@@ -355,7 +355,7 @@ fs.writeFileSync(path.join(SALIDA, "sitemap.xml"),
   const vence = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d{3}Z$/, ".000Z");
   fs.mkdirSync(path.join(SALIDA, ".well-known"), { recursive: true });
   fs.writeFileSync(path.join(SALIDA, ".well-known", "security.txt"),
-    `Contact: mailto:${sitio.correo || "gxd.garage@gmail.com"}\nContact: https://wa.me/${sitio.whatsapp}\nExpires: ${vence}\nPreferred-Languages: es, en\nCanonical: ${base}/.well-known/security.txt\nPolicy: ${base}/privacidad/\n`);
+    `Contact: https://wa.me/${sitio.whatsapp}\nExpires: ${vence}\nPreferred-Languages: es, en\nCanonical: ${base}/.well-known/security.txt\nPolicy: ${base}/privacidad/\n`);
 }
 fs.writeFileSync(path.join(SALIDA, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 // llms.txt: resumen del negocio y sus páginas clave para asistentes de IA (formato propuesto en llmstxt.org)
