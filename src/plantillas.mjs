@@ -271,6 +271,7 @@ function pie(sitio) {
   <div class="footer-social">
     <a href="https://www.instagram.com/${esc(sitio.instagram)}/" ${ext}>Instagram</a>
     <a href="/#contacto">Contacto</a>
+    <a href="/privacidad/">Privacidad</a>
   </div>
 </div>`;
 }
@@ -436,6 +437,8 @@ const ldNegocio = (sitio) => ({
   name: sitio.nombre, description: sitio.descripcion, slogan: sitio.slogan, url: sitio.url,
   image: sitio.url.replace(/\/$/, "") + "/brand/icono-512.png", logo: sitio.url.replace(/\/$/, "") + "/brand/icono-512.png",
   telephone: "+" + sitio.whatsapp,
+  ...(sitio.correo ? { email: sitio.correo } : {}),
+  ...(sitio.rut ? { legalName: `${sitio.nombre} SpA`, taxID: sitio.rut } : {}),
   address: { "@type": "PostalAddress", streetAddress: sitio.direccion, addressLocality: sitio.comuna, addressRegion: sitio.region, postalCode: sitio.codigo_postal, addressCountry: "CL" },
   areaServed: [{ "@type": "AdministrativeArea", name: "Región Metropolitana de Santiago" }, { "@type": "City", name: sitio.comuna }],
   sameAs: [`https://www.instagram.com/${sitio.instagram}/`, ...(sitio.google_maps ? [sitio.google_maps] : []), ...(sitio.tiktok ? [`https://www.tiktok.com/@${String(sitio.tiktok).replace(/^@/, "")}`] : [])],
@@ -1391,7 +1394,7 @@ ${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesi
       </ol>
       <p class="cz-error" id="cz-error" role="alert" hidden></p>
       <button class="btn-submit" type="submit">${WA}Enviar por WhatsApp →</button>
-      <p class="fine">WhatsApp se abre en otra pestaña con tu mensaje listo, y esta página queda abierta. Después puedes adjuntar fotos en el mismo chat.</p>
+      <p class="fine">WhatsApp se abre en otra pestaña con tu mensaje listo, y esta página queda abierta. Después puedes adjuntar fotos en el mismo chat. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a>.</p>
       <details class="cz-copy">
         <summary>¿No se abrió WhatsApp?</summary>
         <p>Copia el mensaje y envíalo al ${esc(sitio.whatsapp_visible)}.</p>
@@ -1528,6 +1531,17 @@ export function paginaEnlaces({ sitio, red }) {
   <ul class="enlaces-lista">${enlaces.map(([t, h, wa, nueva]) => `<li><a class="${wa ? "btn-wa" : "btn-line"}" href="${esc(h)}"${nueva ? ` ${ext}` : ""}>${wa ? WA : ""}${esc(t)}</a></li>`).join("")}</ul>
 </section>`;
   return layout({ sitio, ruta: `/${red.clave}/`, titulo: `${sitio.nombre} en ${red.nombre}`, descripcion: sitio.descripcion, cuerpo, noindex: true, flotante: false });
+}
+
+// ---------- páginas legales (política de privacidad) ----------
+export function paginaLegal({ sitio, ruta, titulo, descripcion, actualizado, html }) {
+  const items = [["Inicio", "/"], [titulo, null]];
+  const cuerpo = `
+${heroInterior(items, "// legal", esc(titulo), "", actualizado ? `Última actualización: ${esc(fechaLarga(actualizado))}.` : "")}
+<section style="padding-top:4rem">
+  <article class="prose legal">${html}</article>
+</section>`;
+  return layout({ sitio, ruta, titulo, descripcion, jsonld: [ldMigas(sitio, items)], cuerpo });
 }
 
 export function pagina404({ sitio }) {

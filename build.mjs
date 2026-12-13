@@ -306,6 +306,19 @@ fs.writeFileSync(path.join(SALIDA, "blog/rss.xml"), T.rss({ sitio, posts }));
 for (const a of posts) {
   escribir(`blog/${a.slug}/index.html`, T.paginaPost({ sitio, a, otros: posts.filter((o) => o.slug !== a.slug).slice(0, 3) }), true, a.actualizado || a.fecha, [a.portada]);
 }
+// política de privacidad: texto en contenido/privacidad.md con los datos del negocio como {{campo}}
+{
+  const [priv] = leerColeccion("contenido").filter((x) => x.archivo === "contenido/privacidad.md");
+  if (priv) {
+    const analitica = sitio.cloudflare_analytics
+      ? "- **Cloudflare Web Analytics** cuenta las visitas de forma agregada (páginas vistas, país, tipo de dispositivo) sin cookies y sin identificarte."
+      : "";
+    const reemplazar = (t) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => (k === "analitica" ? analitica : sitio[k] != null ? String(sitio[k]) : m));
+    const d = priv.datos;
+    escribir("privacidad/index.html", T.paginaLegal({ sitio, ruta: "/privacidad/", titulo: String(d.titulo || "Política de privacidad"),
+      descripcion: reemplazar(String(d.descripcion || "")), actualizado: fecha(d.actualizado, priv.mtime), html: md(reemplazar(priv.cuerpo)) }), true, fecha(d.actualizado, priv.mtime));
+  }
+}
 escribir("404.html", T.pagina404({ sitio }), false);
 // páginas para la bio de las redes (no van al mapa del sitio ni a Google)
 for (const red of [{ clave: "ig", nombre: "Instagram" }, { clave: "tiktok", nombre: "TikTok" }]) escribir(`${red.clave}/index.html`, T.paginaEnlaces({ sitio, red }), false);
