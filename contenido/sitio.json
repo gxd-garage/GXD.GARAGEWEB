@@ -25,6 +25,7 @@
     "Azul"
   ],
   "mayor_minimo": 12,
+  "analitica_automatica": true,
   "portada_fotos": [
     {
       "imagen": "/media/repuesto-auto-pieza.jpg",

@@ -310,7 +310,7 @@ for (const a of posts) {
 {
   const [priv] = leerColeccion("contenido").filter((x) => x.archivo === "contenido/privacidad.md");
   if (priv) {
-    const analitica = sitio.cloudflare_analytics
+    const analitica = sitio.cloudflare_analytics || sitio.analitica_automatica === true
       ? "- **Cloudflare Web Analytics** cuenta las visitas de forma agregada (páginas vistas, país, tipo de dispositivo) sin cookies y sin identificarte."
       : "";
     const reemplazar = (t) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => (k === "analitica" ? analitica : sitio[k] != null ? String(sitio[k]) : m));

@@ -551,7 +551,11 @@ content:
       - name: cloudflare_analytics
         label: Token de Cloudflare Web Analytics (opcional)
         type: string
-        description: Estadísticas de visitas gratis y sin cookies. Se obtiene en Cloudflare › Web Analytics › Agregar sitio.
+        description: "Solo si la instalaste en modo manual. Si Cloudflare la instala en automático, deja esto vacío y marca la casilla de abajo (si no, se cuentan las visitas dos veces)."
+      - name: analitica_automatica
+        label: Cloudflare Web Analytics activo en modo automático
+        type: boolean
+        description: Márcala mientras Web Analytics esté activo en Cloudflare con instalación automática. Agrega el párrafo sobre la analítica en la política de privacidad.
       - name: google_maps
         label: Enlace del Perfil de Empresa en Google
         type: string
