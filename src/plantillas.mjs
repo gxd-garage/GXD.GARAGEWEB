@@ -275,6 +275,7 @@ function pie(sitio) {
     <a href="https://www.instagram.com/${esc(sitio.instagram)}/" ${ext}>Instagram</a>
     <a href="/#contacto">Contacto</a>
     <a href="/privacidad/">Privacidad</a>
+    <a href="/terminos/">Términos</a>
   </div>
 </div>`;
 }
@@ -1397,7 +1398,7 @@ ${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesi
       </ol>
       <p class="cz-error" id="cz-error" role="alert" hidden></p>
       <button class="btn-submit" type="submit">${WA}Enviar por WhatsApp →</button>
-      <p class="fine">WhatsApp se abre en otra pestaña con tu mensaje listo, y esta página queda abierta. Después puedes adjuntar fotos en el mismo chat. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a>.</p>
+      <p class="fine">WhatsApp se abre en otra pestaña con tu mensaje listo, y esta página queda abierta. Después puedes adjuntar fotos en el mismo chat. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a> y <a href="/terminos/">términos y condiciones</a>.</p>
       <details class="cz-copy">
         <summary>¿No se abrió WhatsApp?</summary>
         <p>Copia el mensaje y envíalo al ${esc(sitio.whatsapp_visible)}.</p>

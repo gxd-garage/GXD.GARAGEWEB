@@ -468,6 +468,24 @@ content:
         label: Texto
         type: rich-text
         description: "Puedes usar {{nombre}}, {{rut}}, {{direccion}}, {{comuna}}, {{region}}, {{whatsapp_visible}} y {{correo}}: se reemplazan por los datos del negocio."
+  - name: terminos
+    label: Términos y condiciones
+    type: file
+    path: contenido/terminos.md
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: descripcion
+        label: Descripción para Google
+        type: text
+      - name: actualizado
+        label: Fecha de la última actualización
+        type: date
+      - name: body
+        label: Texto
+        type: rich-text
+        description: "Puedes usar {{nombre}}, {{rut}}, {{direccion}}, {{comuna}}, {{region}}, {{whatsapp_visible}} y {{correo}}: se reemplazan por los datos del negocio."
   - name: sitio
     label: Datos del negocio
     type: file
