@@ -453,6 +453,16 @@ const ldNegocio = (sitio) => ({
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+" + sitio.whatsapp, availableLanguage: "Spanish" },
 });
 
+// Política de devoluciones para los datos de productos (según /terminos/):
+// productos de catálogo o en stock → 10 días de retracto; hechos a medida o personalizados → sin devolución (queda la garantía legal)
+export const politicaDevolucion = (catalogo) => ({
+  "@type": "MerchantReturnPolicy", applicableCountry: "CL",
+  ...(catalogo
+    ? { returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 10 }
+    : { returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }),
+  merchantReturnLink: "https://gxdgarage.cl/terminos/",
+});
+
 // ---------- inicio ----------
 // ---------- marcas que han trabajado con nosotros ----------
 function tarjetaCliente(c) {
@@ -1003,6 +1013,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
         ? { "@type": "AggregateOffer", priceCurrency: "CLP", lowPrice: p.precio, offerCount: 1, url, availability: disponibilidadLD, seller: vendedor }
         : { "@type": "Offer", priceCurrency: "CLP", price: p.precio, url, availability: disponibilidadLD, seller: vendedor }
       : null;
+  if (offers && !esServicio) offers.hasMerchantReturnPolicy = politicaDevolucion(p.tipo_venta === "En stock" || p.catalogo);
   const ldServ = {
     "@context": "https://schema.org", "@type": esServicio ? "Service" : "Product",
     name: p.titulo, description: p.resumen, url,
@@ -1336,7 +1347,7 @@ ${bloquePreguntas(preguntas)}
       item: {
         "@type": "Product", name: x.nombre, sku: `GXD-LAB-${x.ref}`, description: `${x.descripcion} Para: ${x.para}. Medidas aprox.: ${x.medidas}.`,
         image: base + x.imagen, brand: { "@type": "Brand", name: sitio.nombre }, url: `${base}${ruta}#ref-${x.ref}`,
-        ...(precios ? { offers: { "@type": "Offer", priceCurrency: "CLP", price: desde(x), priceValidUntil: "2027-03-31", availability: "https://schema.org/MadeToOrder", seller: { "@id": base + "/#negocio" } } } : {}),
+        ...(precios ? { offers: { "@type": "Offer", priceCurrency: "CLP", price: desde(x), ...(lab.vigencia_desde ? { validFrom: lab.vigencia_desde } : {}), priceValidUntil: "2027-03-31", availability: "https://schema.org/MadeToOrder", seller: { "@id": base + "/#negocio" }, hasMerchantReturnPolicy: politicaDevolucion(true) } } : {}),
       },
     })),
   };

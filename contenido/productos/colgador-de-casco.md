@@ -15,6 +15,7 @@ detalles:
 precio: 7990
 precio_visible: true
 precio_desde: false
+catalogo: true
 destacado: false
 orden: 5
 publicado: true

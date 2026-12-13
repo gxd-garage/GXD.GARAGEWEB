@@ -86,6 +86,7 @@ const productos = leerColeccion("contenido/productos")
         return c && T.COLORES[c] !== undefined;
       }),
       tipo_venta: categoria === "Impresión 3D" && d.tipo_venta === "En stock" ? "En stock" : "Hecho a pedido",
+      catalogo: d.catalogo === true,
       seccion_panel: d.seccion ? String(d.seccion).trim() : "",
       stock: typeof d.stock === "number" ? Math.max(0, Math.floor(d.stock)) : numero(d.stock) ?? 0,
       precio_visible: d.precio_visible === true,

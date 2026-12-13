@@ -69,6 +69,10 @@ content:
         description: Solo para Impresión 3D. "En stock" muestra cuántas quedan y el precio; "Hecho a pedido" se cotiza.
         options:
           values: ["Hecho a pedido", "En stock"]
+      - name: catalogo
+        label: Producto de catálogo (no personalizado)
+        type: boolean
+        description: "Márcalo si el producto tiene un diseño fijo y no se hace según lo que pide el cliente (el color no cuenta). Tiene 10 días de retracto en compras a distancia. Los productos en stock ya cuentan como de catálogo."
       - name: stock
         label: Unidades en stock
         type: number
