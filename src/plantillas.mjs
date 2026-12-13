@@ -248,11 +248,11 @@ function pie(sitio) {
     <p class="footer-slogan">${esc(sitio.slogan)}.<br>Impresión 3D · Diseño gráfico<br>Impresión digital<br>Taller en ${esc(sitio.comuna)}, ${esc(sitio.region)}</p>
   </div>
   <div class="footer-col">
-    <h4>Servicios</h4>
+    <h2>Servicios</h2>
     <ul>${GRUPOS.map((g) => `<li><a href="${g.ruta}">${esc(g.nombre)}</a></li>`).join("")}<li><a href="/impresion-3d/#auto-a-medida">Piezas plásticas para autos</a></li><li><a href="/impresion-3d/laboratorio/">Gradillas de laboratorio</a></li><li><a href="/impresion-3d-talagante/">Impresión 3D en Talagante</a></li></ul>
   </div>
   <div class="footer-col">
-    <h4>Sitio</h4>
+    <h2>Sitio</h2>
     <ul>
       <li><a href="/catalogo/">Catálogo completo</a></li>
       <li><a href="/cotizar/">Cotizar</a></li>
@@ -261,7 +261,7 @@ function pie(sitio) {
     </ul>
   </div>
   <div class="footer-col">
-    <h4>Contacto</h4>
+    <h2>Contacto</h2>
     <ul>
       <li><a href="https://www.instagram.com/${esc(sitio.instagram)}/" ${ext}>Instagram</a></li>
       <li><a href="${waLink(sitio)}" ${ext}>WhatsApp ${esc(sitio.whatsapp_visible)}</a></li>
@@ -940,7 +940,7 @@ ${heroInterior(items, "// catálogo completo", "Todo lo", "que hacemos", `Impres
   ${grupos.map((g, i) => {
     const lista = productos.filter((p) => p.categoria === g.nombre);
     return `<div id="${g.id}" style="scroll-margin-top:110px;${i ? "margin-top:6rem" : ""}">
-    <div class="grupo-head"><p class="section-label">// 0${i + 1} — ${esc(g.nombre.toLowerCase())}</p><a class="service-arrow" href="${g.ruta}">Ir a ${esc(g.nombre)} →</a></div>
+    <div class="grupo-head"><h2 class="section-label">// 0${i + 1} — ${esc(g.nombre.toLowerCase())}</h2><a class="service-arrow" href="${g.ruta}">Ir a ${esc(g.nombre)} →</a></div>
     <div class="catalog-panel active" style="margin-top:1.5rem">${lista.map((p) => tarjetaProducto(sitio, p)).join("")}</div>
   </div>`;
   }).join("")}
@@ -1389,7 +1389,7 @@ ${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesi
       </fieldset>
     </div>
     <aside class="cz-side">
-      <h3>Así cotizamos</h3>
+      <h2>Así cotizamos</h2>
       <ol class="cz-steps">
         <li><span><b>Revisamos tu idea.</b> Si es un repuesto, lo mejor es traer la pieza, como sea que esté.</span></li>
         <li><span><b>Cotizamos el diseño.</b> Su valor depende de la complejidad de la pieza.</span></li>
@@ -1433,6 +1433,7 @@ ${heroInterior(items, cat ? "// blog — categoría" : "// blog", cat ? esc(cat)
     <a class="filter-btn" href="/blog/"${!cat ? ' aria-current="page"' : ""}>Todo</a>
     ${categorias.map((c) => `<a class="filter-btn" href="${rutaCat(c)}"${cat === c ? ' aria-current="page"' : ""}>${esc(c)}</a>`).join("")}
   </div>
+  <h2 class="sr-only">${cat ? `Artículos de ${esc(cat)}` : "Todos los artículos"}</h2>
   ${primero ? tarjetaPost(primero, true) : `<p class="cz-vacio">Pronto publicaremos el primer artículo${cat ? " en esta categoría" : ""}.</p>`}
   ${resto.length ? `<div class="blog-grid">${resto.map((a) => tarjetaPost(a)).join("")}</div>` : ""}
 </section>`;
