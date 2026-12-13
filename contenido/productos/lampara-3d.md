@@ -17,8 +17,8 @@ detalles:
 destacado: true
 orden: 1
 publicado: true
-seo_titulo: "Lámparas impresas en 3D a tu medida"
-seo_descripcion: "Lámparas diseñadas e impresas en 3D a tu medida: tú eliges la forma, el tamaño y el color, y la luz se filtra cálida por sus capas. Ideal para regalar."
+seo_titulo: "Lámpara 3D personalizada, impresa a tu medida"
+seo_descripcion: "Lámpara 3D personalizada: tú eliges la forma, el tamaño y el color, y la imprimimos en 3D para que la luz se filtre cálida por sus capas. Ideal para regalar."
 preguntas:
   - pregunta: "¿Qué ampolleta usa?"
     respuesta: "Está pensada para ampolleta LED, que se calienta mucho menos que una ampolleta tradicional."

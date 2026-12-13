@@ -1,6 +1,7 @@
 ---
 titulo: "Etiquetas para vino y cerveza: cómo hacer la tuya"
 descripcion: Cómo medir el envase, qué información incluir, cómo preparar el archivo y qué terminación elegir para que la etiqueta de tu vino o cerveza se vea profesional.
+seo_titulo: "Etiqueta de vino personalizada: cómo hacer la tuya"
 categoria: Guías
 fecha: 2026-10-24
 portada: /media/blog-etiquetas.jpg

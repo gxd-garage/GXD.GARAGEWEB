@@ -591,7 +591,7 @@ ${posts.length ? `<section id="blog" class="section-alt">
     ${formContacto(sitio)}
   </div>
 </section>`;
-  return layout({ sitio, ruta: "/", titulo: "Impresión 3D y diseño en la Región Metropolitana", descripcion: sitio.descripcion, jsonld: [ldSitio(sitio), ldNegocio(sitio)], cuerpo });
+  return layout({ sitio, ruta: "/", titulo: `Impresión 3D, diseño e imprenta en ${sitio.comuna}`, descripcion: sitio.descripcion, jsonld: [ldSitio(sitio), ldNegocio(sitio)], cuerpo });
 }
 
 // ---------- bloque de repuestos para autos (siempre presente en Impresión 3D) ----------
@@ -841,8 +841,8 @@ ${port.length ? `<section id="trabajos">
   <p class="fine fade-up" style="margin-top:2rem">¿Estás en la provincia de Talagante o en Melipilla? Mira cómo trabajamos con <a href="/impresion-3d-talagante/">impresión 3D en Talagante y alrededores</a>. ¿Equipas un laboratorio? Revisa nuestras <a href="/impresion-3d/laboratorio/">gradillas de laboratorio impresas en 3D</a>.</p>
 </section>`;
   return layout({
-    sitio, ruta: g.ruta, actual: g.clave, titulo: `Impresión 3D en ${zona(sitio)}: repuestos plásticos para autos`,
-    descripcion: `Impresión 3D en ${zona(sitio)} desde ${sitio.comuna}: repuestos plásticos para autos, emblemas y letreros en 12 materiales, de PLA a ASA. Cotiza por WhatsApp.`,
+    sitio, ruta: g.ruta, actual: g.clave, titulo: "Impresión 3D en la RM: repuestos plásticos y letreros",
+    descripcion: `Impresión 3D desde ${sitio.comuna} para toda la RM: repuestos plásticos para autos, emblemas y letreros en 12 materiales, de PLA a ASA. Cotiza por WhatsApp.`,
     jsonld: [ldMigas(sitio, items), ldLista(sitio, lista), ldPreguntas(PREGUNTAS_MATERIALES)], cuerpo,
   });
 }
@@ -865,9 +865,10 @@ const INFO_GRUPO = {
   },
   "Impresión digital": {
     t1: "Impresión", t2: "digital",
-    desc: "Etiquetas personalizadas para vinos, cervezas y emprendimientos, stickers, vinilos adhesivos, banners y pendones con colores vibrantes y acabados profesionales.",
-    seo: "Etiquetas e impresión digital en la Región Metropolitana",
-    seoDesc: (s) => `Etiquetas para vino, cerveza y emprendimientos, stickers, vinilos y pendones en ${zona(s)}, desde ${s.comuna}. Sin mínimo.`,
+    desc: "Etiquetas, stickers, vinilos, banners, pendones, tarjetas de presentación, flyers y documentos, con diseño si lo necesitas. Imprimimos en nuestro taller y enviamos a toda la Región Metropolitana y a regiones.",
+    seo: "Impresión digital: etiquetas, stickers, vinilos y pendones",
+    seoDesc: (s) => `Imprenta digital: etiquetas sin mínimo, stickers, vinilos, pendones, tarjetas, flyers y fotocopias, con diseño si lo necesitas. Envíos a la RM y regiones.`,
+    imprenta: true,
     bloque: (s) => bloqueEtiquetas(s),
     productos: ["Lo que", "imprimimos"],
     pasos: [
@@ -885,8 +886,9 @@ export function paginaGrupo({ sitio, g, productos, portafolio }) {
   const items = [["Inicio", "/"], [g.nombre, null]];
   const lista = productos.filter((p) => p.categoria === g.nombre);
   const cuerpo = `
-${heroInterior(items, `// ${g.nombre.toLowerCase()}`, info.t1, info.t2, esc(info.desc),
+${heroInterior(items, info.label || `// ${g.nombre.toLowerCase()}`, info.t1, info.t2, esc(info.desc),
     `<div class="hero-actions" style="margin-top:2.5rem">${info.bloque ? `<a class="btn-primary" href="#etiquetas">Cotizar etiquetas</a><a class="btn-line" href="#productos">Ver servicios</a>` : `<a class="btn-primary" href="#contacto">Cotizar mi proyecto</a><a class="btn-wa" href="${waLink(sitio, `Hola GXD Garage, quiero cotizar ${g.nombre.toLowerCase()}.`)}" ${ext}>${WA}WhatsApp</a>`}</div>`, OPC.banners[g.clave])}
+${info.imprenta ? imprentaEnCorto(sitio, productos) : ""}
 ${info.bloque ? info.bloque(sitio) : ""}
 ${lista.length ? `<section id="productos" class="section-alt">
   ${cabecera("// servicios", info.productos[0], info.productos[1], "Todo se hace a pedido. Elige lo que necesitas y te respondemos con una propuesta.")}
@@ -899,6 +901,7 @@ ${lista.length ? `<section id="productos" class="section-alt">
   </div>
 </section>
 ${portafolioDe(portafolio, g.nombre, `// trabajos de ${g.nombre.toLowerCase()}`)}
+${info.imprenta ? bloquePreguntas(preguntasImprenta(sitio)) : ""}
 <section class="strip-sec section-alt">
   <div class="auto-strip fade-up">
     <div class="auto-strip-txt"><p class="section-label">// también hacemos</p><h2 class="section-title">${esc(info.cruce.t)}</h2><p>${esc(info.cruce.d)}</p></div>
@@ -914,7 +917,7 @@ ${portafolioDe(portafolio, g.nombre, `// trabajos de ${g.nombre.toLowerCase()}`)
 </section>`;
   return layout({
     sitio, ruta: g.ruta, actual: g.clave, titulo: info.seo, descripcion: info.seoDesc(sitio),
-    jsonld: [ldMigas(sitio, items), ...(lista.length ? [ldLista(sitio, lista)] : [])], cuerpo,
+    jsonld: [ldMigas(sitio, items), ...(lista.length ? [ldLista(sitio, lista)] : []), ...(info.imprenta ? [ldNegocio(sitio), ldPreguntas(preguntasImprenta(sitio))] : [])], cuerpo,
   });
 }
 
@@ -1130,6 +1133,7 @@ ${bloquePreguntas(preguntas)}
 <section class="section-alt">
   ${cabecera("// cotiza", "¿Tienes una pieza", "en mente?", "Escríbenos con una foto y te respondemos con el siguiente paso.")}
   <div class="hero-actions fade-up"><a class="btn-primary" href="/cotizar/">Cotizar mi idea</a><a class="btn-wa" href="${waLink(sitio, "Hola GXD Garage, quiero cotizar una impresión 3D.")}" ${ext}>${WA}Escribir por WhatsApp</a></div>
+  <p class="fine fade-up" style="margin-top:2rem">¿Necesitas etiquetas, stickers o un pendón? También somos <a href="/impresion-digital/">imprenta digital</a>.</p>
 </section>`;
   return layout({
     sitio, ruta: "/impresion-3d-talagante/", actual: "3d",
@@ -1138,6 +1142,59 @@ ${bloquePreguntas(preguntas)}
     jsonld: [ldMigas(sitio, items), ldNegocio(sitio), ldPreguntas(preguntas)], cuerpo,
   });
 }
+
+// ---------- Impresión digital como imprenta en Talagante (contenido SEO de /impresion-digital/) ----------
+// Responde a quien busca "imprenta talagante": qué imprimimos, qué no, dónde estamos y cómo cotizar.
+const preguntasImprenta = (sitio) => [
+  { pregunta: "¿Dónde está la imprenta?", respuesta: `Nuestro taller está en ${sitio.direccion}, ${sitio.comuna}, ${sitio.region}. Atendemos ${sitio.horario.charAt(0).toLowerCase() + sitio.horario.slice(1)}, con retiro coordinado por WhatsApp, y enviamos a toda la Región Metropolitana y a regiones.` },
+  { pregunta: "¿Imprimen sin cantidad mínima?", respuesta: "Las etiquetas personalizadas, sí: las imprimimos desde una unidad, así que puedes pedir unas pocas para una prueba, un regalo o un evento. Para los demás productos, cuéntanos la cantidad y te cotizamos." },
+  { pregunta: "¿Cuánto cuesta imprimir etiquetas o stickers?", respuesta: "Depende de la medida, el material, la terminación y la cantidad. Si necesitas diseño, primero cotizamos el diseño y, con el diseño aprobado, la impresión. Te confirmamos el valor antes de imprimir." },
+  { pregunta: "¿Qué archivo tengo que enviar?", respuesta: "Idealmente un PDF o el archivo original del programa de diseño (Illustrator, por ejemplo). Si es una imagen, que tenga buena resolución. Lo revisamos antes de imprimir para que salga bien. Más detalles en la guía de [etiquetas para vino y cerveza](/blog/etiquetas-personalizadas-para-vino-y-cerveza/)." },
+  { pregunta: "¿Pueden diseñar mi etiqueta o mi logo?", respuesta: "Sí. Diseñamos etiquetas, stickers, logos e identidad visual, y los dejamos listos para imprimir. El diseño se cotiza aparte. Ver [diseño gráfico](/diseno-grafico/)." },
+  { pregunta: "¿Imprimen tarjetas de presentación y flyers?", respuesta: "Sí. Los diseñamos e imprimimos, o imprimimos el diseño que ya tienes; lo revisamos antes para que salga bien. Ver [tarjetas de presentación](/diseno-grafico/tarjetas-de-presentacion/)." },
+  { pregunta: "¿Hacen fotocopias o imprimen documentos?", respuesta: "Sí. También imprimimos documentos y trabajos y hacemos fotocopias. Mándanos el archivo por WhatsApp y coordinamos la impresión y el retiro." },
+  { pregunta: "¿Hacen envíos a regiones?", respuesta: entrega(sitio) },
+  { pregunta: "¿Emiten factura?", respuesta: "Sí. Indícalo al cotizar y te enviamos el valor neto y con IVA." },
+];
+const imprentaEnCorto = (sitio, productos) => {
+  const enlace = (slug, txt) => { const p = productos.find((x) => x.slug === slug); return p ? `<a href="${urlProducto(p)}">${esc(txt)}</a>` : esc(txt); };
+  const guia = [
+    ["Etiquetas para vino, cerveza, miel, cosmética o tu emprendimiento", enlace("etiquetas-personalizadas", "Etiquetas personalizadas"), "Papel adhesivo, cortadas a la forma, con laminado mate o brillante. Sin mínimo, desde una unidad."],
+    ["Stickers con tu logo para productos, empaques o regalos", enlace("stickers-personalizados", "Stickers personalizados"), "En la forma y el tamaño que necesites."],
+    ["Rotular una vitrina, un vehículo de trabajo o una pared", enlace("vinilo-adhesivo", "Vinilo adhesivo"), "Cortado o impreso. Mándanos una foto de la superficie con sus medidas."],
+    ["Una feria, un evento o la entrada de tu local", enlace("banners-y-pendones", "Banners y pendones"), "En la medida que necesites, con tu marca."],
+    ["Tarjetas de presentación para ti o tu negocio", enlace("tarjetas-de-presentacion", "Tarjetas de presentación"), "Las diseñamos e imprimimos. También en versión digital para compartir por WhatsApp."],
+    ["Flyers o volantes para promocionar tu negocio o tu evento", "Flyers y volantes", "Los diseñamos e imprimimos, o imprimimos el diseño que ya tienes."],
+    ["Documentos, trabajos o fotocopias", "Impresión de documentos", "Mándanos el archivo por WhatsApp y coordinamos la impresión y el retiro."],
+    ["Un letrero con volumen para el mesón o la vitrina", enlace("letrero-3d", "Letrero 3D"), "Tu logo en relieve, impreso en 3D en el mismo taller."],
+    ["Todavía no tienes diseño o logo", `<a href="/diseno-grafico/">Diseño gráfico</a>`, "Lo diseñamos y lo dejamos listo para imprimir. El diseño se cotiza aparte."],
+  ];
+  return `<section id="que-imprimimos">
+  ${cabecera("// en corto", "¿Qué", "imprimimos?", `${esc(sitio.nombre)} es una imprenta digital y taller de impresión 3D. Imprimimos etiquetas adhesivas (sin cantidad mínima), stickers, vinilo adhesivo para vitrinas y vehículos, banners y pendones, tarjetas de presentación, flyers, documentos y fotocopias. Si no tienes el diseño, lo hacemos. Imprimimos en nuestro taller de ${esc(sitio.comuna)} y enviamos a toda la Región Metropolitana y a regiones.`)}
+  <div class="mat-tabla lab-tabla imp-tabla fade-up">
+    <table>
+      <caption class="sr-only">Qué producto de impresión conviene para cada necesidad</caption>
+      <thead><tr><th scope="col">Lo que necesitas</th><th scope="col">Producto</th><th scope="col">Lo que conviene saber</th></tr></thead>
+      <tbody>${guia.map(([n, p, d]) => `<tr><th scope="row">${esc(n)}</th><td>${p}</td><td>${esc(d)}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>
+  <div class="mat-extra">
+    <div class="mat-col fade-up">
+      <h3 class="mat-h">¿Por qué imprimir con nosotros?</h3>
+      <ol class="mat-regla">
+        <li><b>Diseño e impresión en un solo lugar:</b> si no tienes el archivo, lo hacemos y lo dejamos listo para imprimir.</li>
+        <li><b>Etiquetas sin mínimo:</b> desde una unidad, para probar tu producto antes de pedir más.</li>
+        <li><b>Revisamos tu archivo:</b> antes de imprimir, para que los colores y los bordes salgan bien.</li>
+        <li><b>Envíos a la RM y regiones:</b> o retiro coordinado en el taller.</li>
+      </ol>
+    </div>
+    <div class="mat-col fade-up">
+      <h3 class="mat-h">¿Y si necesito algo con volumen?</h3>
+      <p>Letreros con tu logo en relieve, emblemas, escudos y piezas a medida los hacemos en el mismo taller con <a href="/impresion-3d/">impresión 3D</a>. Puedes cotizar todo junto: las etiquetas, las tarjetas y el letrero de tu marca.</p>
+    </div>
+  </div>
+</section>`;
+};
 
 // ---------- línea laboratorio: gradillas y accesorios impresos en 3D ----------
 const GUIA_LAB = [

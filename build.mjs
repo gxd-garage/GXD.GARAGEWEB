@@ -327,6 +327,7 @@ fs.writeFileSync(path.join(SALIDA, "llms.txt"), [
   ...T.GRUPOS.map((g) => linea(g.nombre, g.ruta)),
   linea("Materiales de impresión 3D (PLA, PETG, ABS, ASA, TPU y versiones +/CF)", "/impresion-3d/#materiales"),
   linea("Impresión 3D en Talagante", "/impresion-3d-talagante/"),
+  linea("Imprenta digital", "/impresion-digital/", "Etiquetas adhesivas sin mínimo, stickers, vinilos, banners, pendones, tarjetas de presentación, flyers, documentos y fotocopias, con diseño si se necesita y envíos a la RM y regiones"),
   linea("Gradillas y accesorios de laboratorio impresos en 3D", "/impresion-3d/laboratorio/", "13 productos para microtubos tipo Eppendorf y tubos cónicos tipo Falcon, en PLA o PETG, con precios con y sin IVA"),
   linea("Catálogo PDF de la línea laboratorio", "/media/catalogo-gradillas-laboratorio-gxd-2026.pdf"), "",
   "## Productos",

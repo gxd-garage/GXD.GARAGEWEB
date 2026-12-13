@@ -1,6 +1,7 @@
 ---
 titulo: ¿Se puede imprimir un repuesto de auto en 3D?
 descripcion: Qué piezas del auto se pueden fabricar con impresión 3D, cuáles no conviene imprimir nunca, qué material usar según el calor y cómo pedir la tuya.
+seo_titulo: "Piezas plásticas para autos impresas en 3D: ¿se puede?"
 categoria: Guías
 fecha: 2026-11-16
 portada: /media/blog-repuesto-impresora.jpg

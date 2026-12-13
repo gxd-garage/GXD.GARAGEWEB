@@ -1174,3 +1174,13 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
 .lab-tabla td, .lab-tabla th { white-space: normal; }
 .lab-tabla th[scope="row"] a { color: var(--white); }
 .lab-neto { display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--dim); }
+
+/* Imprenta en Talagante: la guía se apila en celular */
+@media (max-width: 640px) {
+  .imp-tabla table { min-width: 0; }
+  .imp-tabla table, .imp-tabla tbody, .imp-tabla tr, .imp-tabla th, .imp-tabla td { display: block; width: 100%; white-space: normal; }
+  .imp-tabla thead { display: none; }
+  .imp-tabla tr { box-sizing: border-box; padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); }
+  .imp-tabla th[scope="row"], .imp-tabla td { padding: 0; border: 0; }
+  .imp-tabla td { margin-top: 0.45rem; }
+}

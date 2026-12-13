@@ -17,8 +17,8 @@ precio: 19990
 precio_visible: true
 precio_desde: false
 publicado: true
-seo_titulo: "Letrero 3D con tu logo para tu negocio"
-seo_descripcion: "Tu logo en volumen para el mesón, la vitrina o la oficina, diseñado e impreso en 3D a la medida. Tamaño y colores a elección. Taller en Talagante."
+seo_titulo: "Letreros 3D para negocios con tu logo"
+seo_descripcion: "Letreros 3D para negocios: tu logo en volumen para el mesón, la vitrina o la oficina, diseñado e impreso en 3D a la medida. Taller en Talagante."
 preguntas:
   - pregunta: "¿Necesito tener mi logo en vector?"
     respuesta: "No es obligatorio. Si lo tienes en AI, SVG o PDF, el proceso es más rápido; si no, lo redibujamos a partir de una imagen."
