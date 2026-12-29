@@ -169,6 +169,28 @@
    ]
   ]
  },
+ "/media/emblema-cheyenne-10.jpg": {
+  "w": 1600,
+  "h": 1200,
+  "webp": [
+   [
+    480,
+    "/media/opt/emblema-cheyenne-10-480.webp"
+   ],
+   [
+    800,
+    "/media/opt/emblema-cheyenne-10-800.webp"
+   ],
+   [
+    1200,
+    "/media/opt/emblema-cheyenne-10-1200.webp"
+   ],
+   [
+    1600,
+    "/media/opt/emblema-cheyenne-10-1600.webp"
+   ]
+  ]
+ },
  "/media/emblema-toyota-estudio.jpg": {
   "w": 1600,
   "h": 1200,

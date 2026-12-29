@@ -86,6 +86,20 @@ content:
         label: Precio o valor de referencia (CLP, opcional)
         type: number
         description: Solo el número, sin puntos ni signo peso. En las piezas "En stock" se muestra siempre. En el resto, solo si activas "Mostrar este precio" o "Mostrar valores de referencia" en Datos del negocio; si no, aparece como "A cotizar".
+      - name: precio_ejemplo
+        label: Valor de la pieza de la foto (opcional)
+        type: object
+        description: Para productos a medida. Muestra cuánto vale el trabajo de la foto, sin fijar el precio de los demás. Ej. Cheyenne 10 y 24990.
+        fields:
+          - name: pieza
+            label: Nombre de la pieza
+            type: string
+          - name: valor
+            label: Valor (CLP, solo el número)
+            type: number
+          - name: color
+            label: Color fijo de la pieza
+            type: string
       - name: precio_visible
         label: Mostrar este precio
         type: boolean
@@ -132,6 +146,10 @@ content:
           multiple:
             max: 6
           extensions: [jpg, jpeg, png, webp]
+      - name: imagen_alt
+        label: Descripción de la foto principal (opcional)
+        type: string
+        description: "Para Google y para personas que usan lector de pantalla. Ej.: Emblema en relieve impreso en 3D en negro y rojo."
       - name: detalles
         label: Detalles
         type: string

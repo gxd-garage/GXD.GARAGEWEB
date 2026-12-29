@@ -1226,3 +1226,8 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
   .sec-cotizar { padding-top: 1.75rem; }
   .sec-cotizar #cz-detalle { min-height: 104px; }
 }
+
+.product-price.ejemplo { display: inline-flex; flex-direction: column; line-height: 1.15; }
+.product-price.ejemplo small { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--dim); }
+.color-fijo { font-size: 1rem; color: var(--white); }
+.color-fijo .product-cat { margin-right: 0.6rem; }

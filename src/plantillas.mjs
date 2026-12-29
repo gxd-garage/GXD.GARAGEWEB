@@ -318,13 +318,14 @@ export function tarjetaProducto(sitio, p) {
   const msg = of ? `Hola GXD Garage, quiero la oferta: *${p.titulo}* (${of.texto}, ${of.ahora})\n\nDetalles:` : `Hola GXD Garage, quiero cotizar: *${p.titulo}*\n\nDetalles:`;
   const normal = ref || of || disp?.cls === "ok" || disp?.agotado
     ? `<span class="product-price${ref ? "" : " cot"}${of ? " solo-normal" : ""}">${esc(ref || "A cotizar")}</span>`
+    : p.precio_ejemplo ? `<span class="product-price ejemplo"><small>${esc(p.precio_ejemplo.pieza)}</small>${esc(pesos(p.precio_ejemplo.valor))}</span>`
     : `<span class="service-arrow${of ? " solo-normal" : ""}">Ver detalles →</span>`;
   const precio = of
     ? `<span class="product-price oferta solo-oferta">${of.antes ? `<s>${esc(of.antes)}</s>` : ""}${esc(of.ahora)}</span>${normal}`
     : normal;
   return `<article class="product-card fade-up${disp?.agotado ? " is-agotado" : ""}" data-sub="${esc(slug(p.subcategoria || ""))}"${disp?.cls === "ok" ? ' data-stock="1"' : ""} data-q="${esc(buscar)}"${of && of.hasta ? ` data-oferta-hasta="${of.hasta}"` : ""}>
   <a class="product-link" href="${urlProducto(p)}">
-    <div class="product-img">${img ? `<img ${foto(img, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(p.titulo)} - ${esc(sitio.nombre)}" loading="lazy" decoding="async">` : marcador(g, etiqueta)}${of ? `<span class="badge-oferta solo-oferta">${esc(of.texto)}</span>` : ""}${disp && disp.cls !== "pedido" ? `<span class="badge-stock ${disp.cls}">${esc(disp.txt)}</span>` : ""}</div>
+    <div class="product-img">${img ? `<img ${foto(img, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(p.imagen_alt || `${p.titulo} - ${sitio.nombre}`)}" loading="lazy" decoding="async">` : marcador(g, etiqueta)}${of ? `<span class="badge-oferta solo-oferta">${esc(of.texto)}</span>` : ""}${disp && disp.cls !== "pedido" ? `<span class="badge-stock ${disp.cls}">${esc(disp.txt)}</span>` : ""}</div>
     <div class="product-body">
       <span class="product-cat">${esc(g.nombre)}${etiqueta ? ` · ${esc(etiqueta)}` : ""}</span>
       <h3 class="product-name">${esc(p.titulo)}</h3>
@@ -1025,7 +1026,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
     ...(offers ? { offers } : {}),
   };
   const galeria = p.imagenes.length
-    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.titulo)}" decoding="async"></div>
+    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.imagen_alt || p.titulo)}" decoding="async"></div>
        ${p.imagenes.length > 1 ? `<div class="thumbs">${p.imagenes.map((src, i) => `<button class="thumb" type="button" data-src="${esc(src)}" data-srcset="${esc(srcsetDe(src))}" aria-label="Ver foto ${i + 1}" aria-current="${i === 0}"><img ${foto(src, "120px")} alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}`
     : `<div class="gallery-main ph-grande">${marcador(g, p.subcategoria || p.etiqueta)}</div>`;
   const selector = colores.length ? `<fieldset class="color-pick">
@@ -1053,6 +1054,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
         ${of.hastaLarga ? `<p class="fine">Válida hasta el ${esc(of.hastaLarga)}.</p>` : ""}
       </div>` : ""}
       ${ref ? `<p class="ref-price${of ? " solo-normal" : ""}"><small>${enStock || agotado ? "Precio" : "Valor de referencia"}</small>${esc(ref)}</p>` : ""}
+      ${!ref && p.precio_ejemplo ? `<p class="ref-price"><small>Valor de referencia · ${esc(p.precio_ejemplo.pieza)}</small>${esc(pesos(p.precio_ejemplo.valor))}</p>${p.precio_ejemplo.color ? `<p class="color-fijo"><span class="product-cat">Color</span> ${esc(p.precio_ejemplo.color)}</p>` : ""}` : ""}
       ${bloqueMayor(sitio, p)}
       ${selector}
       <div class="quote-box">
