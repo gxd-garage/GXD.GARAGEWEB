@@ -1018,7 +1018,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
   const ldServ = {
     "@context": "https://schema.org", "@type": esServicio ? "Service" : "Product",
     name: p.titulo, description: p.resumen, url,
-    ...(!esServicio ? { sku: p.slug, category: p.subcategoria || g.nombre, ...(colores.length ? { color: colores.join(", ") } : {}), brand: { "@type": "Brand", name: sitio.nombre } }
+    ...(!esServicio ? { sku: p.slug, category: p.subcategoria || g.nombre, ...(colores.length || p.color_fijo ? { color: p.color_fijo || colores.join(", ") } : {}), brand: { "@type": "Brand", name: sitio.nombre } }
       : { serviceType: g.nombre, provider: { "@type": "LocalBusiness", "@id": base + "/#negocio", name: sitio.nombre, telephone: "+" + sitio.whatsapp,
         address: { "@type": "PostalAddress", streetAddress: sitio.direccion, addressLocality: sitio.comuna, addressRegion: sitio.region, addressCountry: "CL" } },
         areaServed: [{ "@type": "City", name: sitio.comuna }, { "@type": "AdministrativeArea", name: sitio.region }] }),
@@ -1053,8 +1053,9 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
         ${of.detalle ? `<p class="lead">${esc(of.detalle)}</p>` : ""}
         ${of.hastaLarga ? `<p class="fine">Válida hasta el ${esc(of.hastaLarga)}.</p>` : ""}
       </div>` : ""}
-      ${ref ? `<p class="ref-price${of ? " solo-normal" : ""}"><small>${enStock || agotado ? "Precio" : "Valor de referencia"}</small>${esc(ref)}</p>` : ""}
+      ${ref ? `<p class="ref-price${of ? " solo-normal" : ""}"><small>${enStock || agotado || p.precio_fijo ? "Precio" : "Valor de referencia"}</small>${esc(ref)}</p>` : ""}
       ${!ref && p.precio_ejemplo ? `<p class="ref-price"><small>Valor de referencia · ${esc(p.precio_ejemplo.pieza)}</small>${esc(pesos(p.precio_ejemplo.valor))}</p>${p.precio_ejemplo.color ? `<p class="color-fijo"><span class="product-cat">Color</span> ${esc(p.precio_ejemplo.color)}</p>` : ""}` : ""}
+      ${p.color_fijo ? `<p class="color-fijo"><span class="product-cat">Color</span> ${esc(p.color_fijo)}</p>` : ""}
       ${bloqueMayor(sitio, p)}
       ${selector}
       <div class="quote-box">
@@ -1067,7 +1068,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
       ${p.detalles.length ? `<ul class="spec-list">${p.detalles.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
       <p class="entrega-linea">${ICONO_CONTACTO.envio}<span>${esc(entrega(sitio))}</span></p>
       <p class="fine">${enStock || agotado ? "Coordinamos el pago y el envío o retiro por WhatsApp. Los colores pueden variar levemente con respecto a la foto."
-        : "Cada pieza se fabrica a pedido. El valor depende de la complejidad del diseño, el tamaño, el material y la cantidad, y te lo confirmamos en la cotización."}</p>
+        : p.precio_fijo ? "Se fabrica a pedido. Te confirmamos el plazo y el envío por WhatsApp." : "Cada pieza se fabrica a pedido. El valor depende de la complejidad del diseño, el tamaño, el material y la cantidad, y te lo confirmamos en la cotización."}</p>
     </div>
   </div>
   ${p.html.trim() ? `<div class="prose fade-up" style="margin-top:6rem">${p.html}</div>` : ""}

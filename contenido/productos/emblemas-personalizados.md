@@ -32,4 +32,4 @@ preguntas:
 ---
 Reproducimos emblemas que ya no se consiguen o creamos uno nuevo con tu nombre, tu club o tu marca. Los modelamos a partir de fotos y medidas, y los imprimimos en el color que prefieras.
 
-En la foto: un emblema Cheyenne 10 que hicimos a pedido, impreso en 3D en negro, gris plata y rojo. El par vale $24.990; los demás diseños se cotizan. La pieza es real; solo editamos el fondo y la luz.
+En la foto: un [emblema Cheyenne 10 para Chevrolet C10](/impresion-3d/emblema-chevrolet-c10-cheyenne/) que hicimos a pedido, impreso en 3D en negro, gris plata y rojo. El par vale $24.990; los demás diseños se cotizan. La pieza es real; solo editamos el fondo y la luz.

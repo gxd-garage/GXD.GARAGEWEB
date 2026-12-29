@@ -47,4 +47,6 @@ Los emblemas del auto se quiebran, se despegan o se pierden con el lavado y el s
 
 ¿Necesitas un emblema distinto o para otro modelo? Tráenos el original, aunque esté roto, o envíanos una foto con una regla al lado, y lo hacemos a medida.
 
+¿Tienes una camioneta clásica? Mira el [emblema Cheyenne 10 para Chevrolet C10](/impresion-3d/emblema-chevrolet-c10-cheyenne/).
+
 ¿Necesitas otra pieza del auto? Revisa [qué repuestos de auto se pueden imprimir en 3D](/blog/repuestos-de-auto-impresos-en-3d/).

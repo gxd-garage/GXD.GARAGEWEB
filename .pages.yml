@@ -86,6 +86,14 @@ content:
         label: Precio o valor de referencia (CLP, opcional)
         type: number
         description: Solo el número, sin puntos ni signo peso. En las piezas "En stock" se muestra siempre. En el resto, solo si activas "Mostrar este precio" o "Mostrar valores de referencia" en Datos del negocio; si no, aparece como "A cotizar".
+      - name: precio_fijo
+        label: Precio fijo
+        type: boolean
+        description: Actívalo si el producto se fabrica a pedido pero vale siempre lo mismo.
+      - name: color_fijo
+        label: Color fijo (si no se puede elegir)
+        type: string
+        description: Ej. Negro, gris plata y rojo. Úsalo junto con "Ocultar colores".
       - name: precio_ejemplo
         label: Valor de la pieza de la foto (opcional)
         type: object
