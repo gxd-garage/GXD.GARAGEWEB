@@ -191,8 +191,10 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
     ${nav("/#portafolio", "Portafolio", "portafolio")}
     ${nav("/blog/", "Blog", "blog")}
     ${nav("/#contacto", "Contacto", "contacto")}
+    <li class="solo-cel"><a href="/cotizar/"${actual === "cotizar" ? ' aria-current="page"' : ""}>Armar cotización</a></li>
   </ul>
   <div class="nav-right">
+    <a href="${waLink(sitio, "Hola GXD Garage, quiero cotizar un proyecto.")}" ${ext} class="nav-wa">${WA}WhatsApp</a>
     <a href="/cotizar/" class="nav-cta"${actual === "cotizar" ? ' aria-current="page"' : ""}>${WA}<span class="cta-txt">Cotizar</span><span class="cot-count" data-cot-count hidden></span></a>
     <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span></button>
   </div>
@@ -487,16 +489,17 @@ export function paginaInicio({ sitio, productos, posts, portafolio, clientes = [
   <div class="hero-left">
     <h1 class="hero-tag">Impresión 3D, diseño e impresión digital en ${esc(sitio.comuna)}</h1>
     <p class="hero-title">Creamos<br><em>lo que</em><br>imaginas</p>
-    <p class="hero-subtitle">Impresión 3D, diseño gráfico e impresión digital para toda ${esc(zona(sitio))}, desde nuestro taller en ${esc(sitio.comuna)}. Transformamos tus ideas en objetos reales: repuestos que ya no venden, lámparas, regalos y la identidad de tu marca.</p>
+    <p class="hero-subtitle">Fabricamos repuestos plásticos que ya no venden, letreros, emblemas y regalos, y diseñamos la gráfica de tu marca. Para toda ${esc(zona(sitio))} y con despacho a regiones.</p>
     <div class="hero-actions">
-      <a href="/impresion-3d/" class="btn-primary">Ver Impresión 3D</a>
-      <a href="${waLink(sitio, "Hola GXD Garage, quiero cotizar un proyecto.")}" ${ext} class="btn-wa">${WA}Cotizar ahora</a>
+      <a href="${waLink(sitio, "Hola GXD Garage, quiero cotizar un proyecto.")}" ${ext} class="btn-wa">${WA}Cotizar por WhatsApp</a>
+      <a href="/impresion-3d/" class="btn-line">Ver Impresión 3D</a>
     </div>
+    <p class="hero-nota">Trabajos simples ${esc(sitio.plazo_simple)}</p>
   </div>
   <div class="hero-right"${fotosPortada.length ? "" : ' aria-hidden="true"'}>
     <div class="hero-grid-lines" aria-hidden="true"></div>
     ${fotosPortada.length ? `<div class="hero-fotos"${fotosPortada.length > 1 ? ' role="region" aria-roledescription="carrusel" aria-label="Trabajos reales"' : ""}>
-      ${fotosPortada.map((f, i) => `<figure class="hf${i ? "" : " activa"}"${fotosPortada.length > 1 ? ` aria-roledescription="foto" aria-label="${i + 1} de ${fotosPortada.length}"` : ""}><img ${foto(f.imagen, "(max-width: 900px) 0px, 45vw")} alt="${esc(f.texto || "")}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">${f.texto ? `<figcaption>${f.enlace ? `<a href="${esc(f.enlace)}">${esc(f.texto)} →</a>` : esc(f.texto)}</figcaption>` : ""}<a class="hf-cta" href="${waLink(sitio, `Hola GXD Garage, vi en el sitio "${f.texto || "un trabajo"}" y quiero cotizar algo así.`)}" ${ext}>${WA}Cotizar</a></figure>`).join("")}
+      ${fotosPortada.map((f, i) => `<figure class="hf${i ? "" : " activa"}"${fotosPortada.length > 1 ? ` aria-roledescription="foto" aria-label="${i + 1} de ${fotosPortada.length}"` : ""}><img ${foto(f.imagen, "(max-width: 900px) 92vw, 45vw")} alt="${esc(f.texto || "")}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">${f.texto ? `<figcaption>${f.enlace ? `<a href="${esc(f.enlace)}">${esc(f.texto)} →</a>` : esc(f.texto)}</figcaption>` : ""}<a class="hf-cta" href="${waLink(sitio, `Hola GXD Garage, vi en el sitio "${f.texto || "un trabajo"}" y quiero cotizar algo así.`)}" ${ext}>${WA}Cotizar</a></figure>`).join("")}
       <div class="hp-hud"><span>// trabajos reales · ${esc(sitio.comuna)}</span>${fotosPortada.length > 1 ? `<span class="hf-ctrl"><button type="button" class="hf-btn" data-hf="-1" aria-label="Foto anterior">←</button>${fotosPortada.map((_, i) => `<button type="button" class="hf-dot" data-hf-ir="${i}" aria-label="Ver foto ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}<button type="button" class="hf-btn" data-hf="1" aria-label="Foto siguiente">→</button></span>` : `<span>hechos en taller</span>`}</div>
     </div>` : `<div class="hero-print" aria-hidden="true">
       <div class="hp-marco">
@@ -573,7 +576,7 @@ ${clientes.length ? `<section id="clientes" class="clientes-top">
     <article class="service-card fade-up">
       <div class="service-num">03</div>
       <h3 class="service-name">Imprimimos capa por capa</h3>
-      <p class="service-desc">Con el diseño listo, te damos el valor de la impresión según el material, el tamaño y la cantidad, y te la enviamos o la retiras en el taller.</p>
+      <p class="service-desc">Con el diseño listo, te damos el valor de la impresión según el material, el tamaño y la cantidad, y te la enviamos o la retiras en el taller. Los trabajos simples están listos ${esc(sitio.plazo_simple)}, contados desde que apruebas el diseño.</p>
     </article>
   </div>
 </section>
@@ -656,7 +659,6 @@ export function bloqueAuto(sitio, compacto = false, piezas = []) {
         </div>
       </div>
       <div class="form-group"><label for="auto-nombre">Tu nombre</label><input id="auto-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
-      <p class="cz-error" id="auto-error" role="alert" hidden></p>
       <button type="submit" class="btn-submit">${WA}Cotizar por WhatsApp</button>
       <p class="form-hint">Después puedes enviar fotos de la pieza en el mismo chat.</p>
     </form>
@@ -712,7 +714,6 @@ export function bloqueEtiquetas(sitio) {
         </div>
       </div>
       <div class="form-group"><label for="et-nombre">Tu nombre</label><input id="et-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
-      <p class="cz-error" id="et-error" role="alert" hidden></p>
       <button type="submit" class="btn-submit">${WA}Cotizar por WhatsApp</button>
       <p class="form-hint">Después puedes enviar tu logo o una foto del envase en el mismo chat.</p>
     </form>
@@ -732,7 +733,6 @@ const formContacto = (sitio, pre = "") => `<form class="contact-form fade-up" id
           ? ["Tengo mi logo o diseño listo", "Tengo referencias o bocetos", "Solo tengo la idea"]
           : ["Tengo la pieza física", "Tengo fotos de referencia", "Tengo un archivo 3D o de diseño", "Solo tengo la idea"]).map((o) => `<option>${o}</option>`).join("")}</select></div>
       <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto..."></textarea></div>
-      <p class="cz-error" id="contacto-error" role="alert" hidden></p>
       <button type="submit" class="btn-submit">${WA}Enviar por WhatsApp →</button>
       <p class="form-hint">¿Varios productos? <a href="/cotizar/">Arma tu cotización completa →</a></p>
     </form>`;
@@ -1363,42 +1363,50 @@ ${bloquePreguntas(preguntas)}
 export function paginaCotizar({ sitio }) {
   const items = [["Inicio", "/"], ["Cotizar", null]];
   const cuerpo = `
-${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesitas y armamos tu mensaje de WhatsApp. Te respondemos con una propuesta y el valor del diseño.")}
-<section>
+${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesitas y armamos tu mensaje de WhatsApp. Con dos datos basta.")}
+<section class="sec-cotizar">
   <form class="cotizador" id="cotizador" novalidate>
     <div class="cz-main">
-      <fieldset class="cz-block">
-        <legend><span>01</span>Productos en tu cotización</legend>
+      <fieldset class="cz-block" id="cz-productos" hidden>
+        <legend>Productos en tu cotización</legend>
         <ul class="cz-lista" id="cz-lista"></ul>
-        <p class="cz-vacio" id="cz-vacio">Todavía no agregas productos. Puedes elegirlos en <a href="/impresion-3d/">Impresión 3D</a>, <a href="/diseno-grafico/">Diseño gráfico</a> o <a href="/impresion-digital/">Impresión digital</a>, o describir tu idea abajo.</p>
       </fieldset>
-      <fieldset class="cz-block">
-        <legend><span>02</span>Tu solicitud</legend>
-        <div class="form-group"><label for="cz-servicio">¿Qué necesitas?</label>
-          <select id="cz-servicio" name="servicio"><option>Varios o por definir</option>${SERVICIOS.map((s) => `<option>${esc(s)}</option>`).join("")}</select></div>
-        <div class="form-group"><label for="cz-detalle">Cuéntanos tu idea (obligatorio si no agregaste productos)</label>
+      <div class="cz-block">
+        <div class="form-group"><label for="cz-detalle" id="cz-detalle-l">¿Qué necesitas?</label>
           <textarea id="cz-detalle" name="detalle" placeholder="Ej.: Se me rompió la perilla de la cocina y ya no la venden. Necesito 2."></textarea></div>
-        <div class="form-group">
-          <span class="section-label" id="cz-tengo-l" style="margin-bottom:0.25rem">¿Qué tienes para partir?</span>
-          <div class="choices" role="radiogroup" aria-labelledby="cz-tengo-l">
-            <label class="choice"><input type="radio" name="tengo" value="Tengo la pieza física" checked>La pieza física</label>
-            <label class="choice"><input type="radio" name="tengo" value="Tengo fotos de referencia">Fotos de referencia</label>
-            <label class="choice"><input type="radio" name="tengo" value="Tengo un archivo 3D o de diseño">Un archivo 3D o de diseño</label>
-            <label class="choice"><input type="radio" name="tengo" value="Solo tengo la idea">Solo la idea</label>
+        <div class="form-group"><label for="cz-nombre">Tu nombre</label><input id="cz-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Camila"></div>
+        <details class="cz-mas">
+          <summary>Agregar más detalles (opcional)</summary>
+          <div class="cz-mas-in">
+            <div class="form-group"><label for="cz-servicio">Tipo de trabajo</label>
+              <select id="cz-servicio" name="servicio"><option value="">Por definir</option>${SERVICIOS.map((s) => `<option>${esc(s)}</option>`).join("")}</select></div>
+            <div class="form-group">
+              <span class="section-label" id="cz-tengo-l" style="margin-bottom:0.25rem">¿Qué tienes para partir?</span>
+              <div class="choices" role="radiogroup" aria-labelledby="cz-tengo-l">
+                <label class="choice"><input type="radio" name="tengo" value="Tengo la pieza física">La pieza física</label>
+                <label class="choice"><input type="radio" name="tengo" value="Tengo fotos de referencia">Fotos de referencia</label>
+                <label class="choice"><input type="radio" name="tengo" value="Tengo un archivo 3D o de diseño">Un archivo 3D o de diseño</label>
+                <label class="choice"><input type="radio" name="tengo" value="Solo tengo la idea">Solo la idea</label>
+              </div>
+            </div>
+            <div class="form-group"><label for="cz-plazo">¿Para cuándo lo necesitas?</label>
+              <select id="cz-plazo" name="plazo"><option value="">Por definir</option><option>Sin apuro</option><option>Dentro de las próximas 2 semanas</option><option>Para una fecha específica</option></select></div>
+            <div class="form-row">
+              <div class="form-group"><label for="cz-entrega">Entrega</label>
+                <select id="cz-entrega" name="entrega"><option value="">Por definir</option><option>Envío a domicilio</option><option>Retiro en el taller (${esc(sitio.comuna)})</option></select></div>
+              <div class="form-group"><label for="cz-comuna">Comuna</label><input id="cz-comuna" name="comuna" type="text" autocomplete="address-level2" placeholder="Ej.: Maipú"></div>
+            </div>
           </div>
-        </div>
-        <div class="form-group"><label for="cz-plazo">¿Para cuándo lo necesitas?</label>
-          <select id="cz-plazo" name="plazo"><option>Sin apuro</option><option>Dentro de las próximas 2 semanas</option><option>Esta semana</option><option>Para una fecha específica</option></select></div>
-        <div class="form-group"><label for="cz-entrega">Entrega</label>
-          <select id="cz-entrega" name="entrega"><option>Envío a domicilio</option><option>Retiro en el taller (${esc(sitio.comuna)})</option><option>Por definir</option></select></div>
-      </fieldset>
-      <fieldset class="cz-block">
-        <legend><span>03</span>Tus datos</legend>
-        <div class="form-row">
-          <div class="form-group"><label for="cz-nombre">Nombre</label><input id="cz-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
-          <div class="form-group"><label for="cz-comuna">Comuna</label><input id="cz-comuna" name="comuna" type="text" autocomplete="address-level2" placeholder="Ej.: Maipú"></div>
-        </div>
-      </fieldset>
+        </details>
+        <button class="btn-submit" type="submit">${WA}Enviar por WhatsApp →</button>
+        <p class="fine">Se abre WhatsApp con tu mensaje listo y ahí mismo puedes mandar fotos. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a> y <a href="/terminos/">términos y condiciones</a>.</p>
+        <details class="cz-copy">
+          <summary>¿No se abrió WhatsApp?</summary>
+          <p>Copia el mensaje y envíalo al ${esc(sitio.whatsapp_visible)}.</p>
+          <button class="mini" type="button" id="cz-copiar">Copiar mensaje</button>
+        </details>
+        <p class="cz-vacio" id="cz-vacio">¿Prefieres elegir del catálogo? Mira <a href="/impresion-3d/">Impresión 3D</a>, <a href="/diseno-grafico/">Diseño gráfico</a> o <a href="/impresion-digital/">Impresión digital</a>.</p>
+      </div>
     </div>
     <aside class="cz-side">
       <h2>Así cotizamos</h2>
@@ -1406,15 +1414,8 @@ ${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesi
         <li><span><b>Revisamos tu idea.</b> Si es un repuesto, lo mejor es traer la pieza, como sea que esté.</span></li>
         <li><span><b>Cotizamos el diseño.</b> Su valor depende de la complejidad de la pieza.</span></li>
         <li><span><b>Con el diseño listo,</b> te damos el valor de la impresión según material y cantidad.</span></li>
+        <li><span><b>Fabricamos.</b> Los trabajos simples están listos ${esc(sitio.plazo_simple)}, contados desde que apruebas el diseño.</span></li>
       </ol>
-      <p class="cz-error" id="cz-error" role="alert" hidden></p>
-      <button class="btn-submit" type="submit">${WA}Enviar por WhatsApp →</button>
-      <p class="fine">WhatsApp se abre en otra pestaña con tu mensaje listo, y esta página queda abierta. Después puedes adjuntar fotos en el mismo chat. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a> y <a href="/terminos/">términos y condiciones</a>.</p>
-      <details class="cz-copy">
-        <summary>¿No se abrió WhatsApp?</summary>
-        <p>Copia el mensaje y envíalo al ${esc(sitio.whatsapp_visible)}.</p>
-        <button class="mini" type="button" id="cz-copiar">Copiar mensaje</button>
-      </details>
     </aside>
   </form>
 </section>`;

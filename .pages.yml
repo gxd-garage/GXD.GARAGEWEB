@@ -594,6 +594,9 @@ content:
       - name: zona
         label: Zona que atiendes (aparece en los textos, ej. "la Región Metropolitana")
         type: string
+      - name: plazo_simple
+        label: Plazo de los trabajos simples (aparece en la portada, Cotizar y Términos)
+        type: string
       - name: entrega
         label: Envíos y retiro (aparece en fichas, contacto y cotizar)
         type: string

@@ -1184,3 +1184,45 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
   .imp-tabla th[scope="row"], .imp-tabla td { padding: 0; border: 0; }
   .imp-tabla td { margin-top: 0.45rem; }
 }
+
+
+/* Cotizar más fácil: WhatsApp directo en el menú del celular, formulario corto y errores junto al campo */
+.nav-wa, .solo-cel { display: none; }
+.hero-nota { margin-top: 1.25rem; font-size: 0.9rem; color: var(--dim); }
+.campo-falta { font-size: 0.9rem; line-height: 1.5; color: #ff9d8a; }
+.form-group [aria-invalid="true"] { border-color: #ff9d8a; }
+.cz-block .btn-submit { justify-content: center; }
+.cz-mas { border: 1px solid var(--border); }
+.cz-mas summary { padding: 1rem; font-size: 0.95rem; color: var(--white); cursor: pointer; }
+.cz-mas-in { display: flex; flex-direction: column; gap: 1.5rem; padding: 0.5rem 1rem 1.25rem; }
+@media (max-width: 900px) {
+  .solo-cel { display: block; }
+  .nav-wa { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--wa); color: #0a0a0a; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.7rem 1rem; }
+  .nav-wa svg { width: 15px; height: 15px; }
+  .nav-cta, .con-cotizacion .nav-wa { display: none; }
+  .con-cotizacion .nav-cta { display: flex; padding: 0.7rem 1rem; }
+  .con-cotizacion .nav-cta svg { display: none; }
+  .con-cotizacion .nav-cta .cta-txt { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
+  .cotizador { gap: 2.5rem; }
+  .cotizador .btn-submit { width: 100%; }
+
+  #hero { padding-top: 70px; }
+  .hero-left { padding: 1.75rem 0 1.5rem; }
+  h1.hero-tag { font-size: 0.72rem; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
+  .hero-tag::before { display: none; }
+  #hero .hero-title { font-size: clamp(3rem, 15.5vw, 6rem); margin-bottom: 1rem; }
+  #hero .hero-title br:first-of-type { display: none; }
+  #hero .hero-title em { margin-left: 0.12em; white-space: nowrap; }
+  #hero .hero-subtitle { line-height: 1.6; margin-bottom: 1.25rem; }
+  #hero .hero-actions { gap: 0.75rem; }
+  .hero-nota { margin-top: 0.9rem; }
+  .hero-right { display: block; border-left: 0; padding: 0; }
+  .hero-fotos { width: 100%; }
+  .hero-fotos .hf { aspect-ratio: 3 / 2; }
+  .hero-fotos .hf-cta { display: none; }
+  .hero-stats { position: static; padding: 2rem 0 0; }
+  #hero { padding-bottom: 3rem; }
+  .page-hero:has(+ .sec-cotizar) { padding-top: 6.5rem; padding-bottom: 1.75rem; }
+  .sec-cotizar { padding-top: 1.75rem; }
+  .sec-cotizar #cz-detalle { min-height: 104px; }
+}

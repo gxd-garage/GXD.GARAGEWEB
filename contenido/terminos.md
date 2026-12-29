@@ -40,7 +40,7 @@ Una vez pagado el total, recibes los **archivos finales** (por ejemplo, PDF, PNG
 
 ## Plazos
 
-- El plazo de cada trabajo se indica en la cotización, en días hábiles, y **corre desde que apruebas el diseño por escrito**.
+- El plazo de cada trabajo se indica en la cotización, en días hábiles, y **corre desde que apruebas el diseño por escrito**. Los trabajos simples están listos {{plazo_simple}}.
 - Si el trabajo depende de información, medidas o archivos que debes enviarnos, el plazo empieza cuando los recibimos.
 
 ## Fabricación

@@ -24,6 +24,8 @@
       el.textContent = n > 99 ? "99+" : String(n);
       el.hidden = n === 0;
     });
+    // en celular, con productos agregados, el botón de arriba lleva a la cotización
+    document.documentElement.classList.toggle("con-cotizacion", n > 0);
   }
   function avisar(texto) {
     var t = document.querySelector("[data-toast]");
@@ -68,12 +70,15 @@
     if (!form) return;
     var ul = document.getElementById("cz-lista");
     var vacio = document.getElementById("cz-vacio");
-    var error = document.getElementById("cz-error");
+    var bloque = document.getElementById("cz-productos");
+    var rotulo = document.getElementById("cz-detalle-l");
 
     function pintar() {
       var lista = leer();
       ul.innerHTML = "";
       vacio.hidden = lista.length > 0;
+      bloque.hidden = !lista.length;
+      rotulo.textContent = lista.length ? "¿Algo más que debamos saber? (opcional)" : "¿Qué necesitas?";
       lista.forEach(function (x, i) {
         var li = document.createElement("li");
         li.className = "cz-item";
@@ -104,15 +109,15 @@
       var lista = leer();
       var lineas = ["Hola GXD, quiero cotizar:"];
       lineas.push("");
-      lineas.push("• Tipo de trabajo: " + d.get("servicio"));
+      if (d.get("servicio")) lineas.push("• Tipo de trabajo: " + d.get("servicio"));
       if (lista.length) {
         lineas.push("• Productos del catálogo:");
         lista.forEach(function (x) { lineas.push("   - " + x.titulo + " (" + (x.color ? x.color + ", " : "") + "x" + cantidad(x.cant) + ")"); });
       }
       var det = String(d.get("detalle") || "").trim();
       if (det) lineas.push("• Detalle: " + det);
-      lineas.push("• " + d.get("tengo"));
-      lineas.push("• Plazo: " + d.get("plazo"));
+      if (d.get("tengo")) lineas.push("• " + d.get("tengo"));
+      if (d.get("plazo")) lineas.push("• Plazo: " + d.get("plazo"));
       if (d.get("entrega")) lineas.push("• Entrega: " + d.get("entrega"));
       lineas.push("");
       var nombre = String(d.get("nombre") || "").trim();
@@ -124,17 +129,10 @@
     function validar() {
       var nombre = form.nombre.value.trim();
       var det = form.detalle.value.trim();
-      var msgs = [];
-      if (!nombre) msgs.push("escribe tu nombre");
-      if (!leer().length && !det) msgs.push("agrega un producto del catálogo o cuéntanos tu idea");
-      if (msgs.length) {
-        error.textContent = "Para enviar tu solicitud, " + msgs.join(" y ") + ".";
-        error.hidden = false;
-        (nombre ? form.detalle : form.nombre).focus();
-        return false;
-      }
-      error.hidden = true;
-      return true;
+      var faltan = [];
+      if (!leer().length && !det) faltan.push([form.detalle, "Cuéntanos qué necesitas, aunque sea en pocas palabras."]);
+      if (!nombre) faltan.push([form.nombre, "Escribe tu nombre."]);
+      return window.GXD_revisar(form, faltan);
     }
 
     form.addEventListener("submit", function (e) {

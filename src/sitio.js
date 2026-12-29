@@ -19,6 +19,27 @@
     }
   };
 
+  // ---------- Errores de formulario junto al campo que falta ----------
+  // faltan: [[campo, "texto"], …]. Devuelve true si no falta nada.
+  window.GXD_revisar = function (form, faltan) {
+    function limpiar(c) {
+      c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby");
+      var p = document.getElementById(c.id + "-falta"); if (p) p.remove();
+    }
+    form.querySelectorAll("[aria-invalid]").forEach(limpiar);
+    faltan.forEach(function (x) {
+      var c = x[0], p = document.createElement("p");
+      p.className = "campo-falta"; p.id = c.id + "-falta"; p.setAttribute("role", "alert"); p.textContent = x[1];
+      c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", p.id);
+      c.insertAdjacentElement("afterend", p);
+      c.addEventListener("input", function () { limpiar(c); }, { once: true });
+    });
+    if (!faltan.length) return true;
+    faltan[0][0].focus({ preventScroll: true });
+    faltan[0][0].scrollIntoView({ block: "center" });
+    return false;
+  };
+
   // ---------- Cursor (solo con mouse) ----------
   var fino = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var cur = document.getElementById("cursor"), ring = document.getElementById("cursorRing");
@@ -255,16 +276,14 @@
   // ---------- Repuestos para autos → WhatsApp ----------
   var fa = document.getElementById("auto-form");
   if (fa) {
-    var errA = document.getElementById("auto-error");
     fa.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = function (n) { return fa[n].value.trim(); };
-      var faltan = [], primero = null;
-      if (!v("marca")) { faltan.push("la marca del auto"); primero = primero || fa.marca; }
-      if (!v("pieza")) { faltan.push("qué pieza necesitas"); primero = primero || fa.pieza; }
-      if (!v("nombre")) { faltan.push("tu nombre"); primero = primero || fa.nombre; }
-      if (faltan.length) { errA.textContent = "Para enviar, escribe " + faltan.join(", ").replace(/, ([^,]*)$/, " y $1") + "."; errA.hidden = false; primero.focus(); return; }
-      errA.hidden = true;
+      var faltan = [];
+      if (!v("marca")) faltan.push([fa.marca, "Escribe la marca del auto."]);
+      if (!v("pieza")) faltan.push([fa.pieza, "Cuéntanos qué pieza necesitas."]);
+      if (!v("nombre")) faltan.push([fa.nombre, "Escribe tu nombre."]);
+      if (!window.GXD_revisar(fa, faltan)) return;
       var auto = [v("marca"), v("modelo"), v("anio")].filter(Boolean).join(" ");
       var tengo = fa.querySelector('input[name="tengo"]:checked');
       var txt = "Hola GXD Garage, necesito fabricar en 3D una pieza plástica para mi auto:\n\n• Auto: " + auto + "\n• Pieza plástica: " + v("pieza") +
@@ -276,13 +295,11 @@
   // ---------- Etiquetas personalizadas → WhatsApp ----------
   var fe = document.getElementById("etiquetas-form");
   if (fe) {
-    var errE = document.getElementById("et-error");
     fe.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = function (n) { return fe[n].value.trim(); };
       var marcado = function (n) { var r = fe.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
-      if (!v("nombre")) { errE.textContent = "Para enviar, escribe tu nombre."; errE.hidden = false; fe.nombre.focus(); return; }
-      errE.hidden = true;
+      if (!window.GXD_revisar(fe, v("nombre") ? [] : [[fe.nombre, "Escribe tu nombre."]])) return;
       var l = ["Hola GXD Garage, quiero cotizar etiquetas personalizadas:", "", "• Producto: " + v("producto")];
       if (v("cantidad")) l.push("• Cantidad: " + v("cantidad"));
       if (v("medida")) l.push("• Medida: " + v("medida"));
@@ -294,14 +311,12 @@
   // ---------- Formulario de contacto del inicio → WhatsApp ----------
   var f = document.getElementById("contacto-form");
   if (f) {
-    var err = document.getElementById("contacto-error");
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var n = f.nombre.value.trim(), m = f.mensaje.value.trim(), faltan = [];
-      if (!n) faltan.push("tu nombre");
-      if (!m) faltan.push("tu idea");
-      if (faltan.length) { err.textContent = "Para enviar, escribe " + faltan.join(" y ") + "."; err.hidden = false; (n ? f.mensaje : f.nombre).focus(); return; }
-      err.hidden = true;
+      if (!n) faltan.push([f.nombre, "Escribe tu nombre."]);
+      if (!m) faltan.push([f.mensaje, "Cuéntanos qué necesitas."]);
+      if (!window.GXD_revisar(f, faltan)) return;
       var txt = "Hola GXD Garage, quiero cotizar:\n\n• Servicio: " + (f.servicio.value || "Por definir") +
         "\n• " + f.tengo.value + "\n• Detalle: " + m + "\n\nMi nombre es " + n + ".";
       window.GXD_abrirWA(txt);
