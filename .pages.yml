@@ -631,6 +631,9 @@ content:
       - name: plazo_simple
         label: Plazo de los trabajos simples (aparece en la portada, Cotizar y Términos)
         type: string
+      - name: respuesta
+        label: Tiempo de respuesta (aparece en la portada y en Cotizar)
+        type: string
       - name: entrega
         label: Envíos y retiro (aparece en fichas, contacto y cotizar)
         type: string

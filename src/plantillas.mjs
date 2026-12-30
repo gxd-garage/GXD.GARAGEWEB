@@ -495,7 +495,7 @@ export function paginaInicio({ sitio, productos, posts, portafolio, clientes = [
       <a href="${waLink(sitio, "Hola GXD Garage, quiero cotizar un proyecto.")}" ${ext} class="btn-wa">${WA}Cotizar por WhatsApp</a>
       <a href="/impresion-3d/" class="btn-line">Ver Impresión 3D</a>
     </div>
-    <p class="hero-nota">Trabajos simples ${esc(sitio.plazo_simple)}</p>
+    <p class="hero-nota">${sitio.respuesta ? `${esc(sitio.respuesta)}<br>` : ""}Trabajos simples ${esc(sitio.plazo_simple)}</p>
   </div>
   <div class="hero-right"${fotosPortada.length ? "" : ' aria-hidden="true"'}>
     <div class="hero-grid-lines" aria-hidden="true"></div>
@@ -1402,6 +1402,7 @@ ${heroInterior(items, "// cotizar", "Cotiza tu", "idea", "Cuéntanos qué necesi
           </div>
         </details>
         <button class="btn-submit" type="submit">${WA}Enviar por WhatsApp →</button>
+        ${sitio.respuesta ? `<p class="cz-respuesta">${esc(sitio.respuesta)}.</p>` : ""}
         <p class="fine">Se abre WhatsApp con tu mensaje listo y ahí mismo puedes mandar fotos. Usamos tus datos solo para cotizar y atender tu pedido: ver <a href="/privacidad/">política de privacidad</a> y <a href="/terminos/">términos y condiciones</a>.</p>
         <details class="cz-copy">
           <summary>¿No se abrió WhatsApp?</summary>

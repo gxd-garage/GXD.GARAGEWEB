@@ -1189,6 +1189,7 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
 /* Cotizar más fácil: WhatsApp directo en el menú del celular, formulario corto y errores junto al campo */
 .nav-wa, .solo-cel { display: none; }
 .hero-nota { margin-top: 1.25rem; font-size: 0.9rem; color: var(--dim); }
+.cz-respuesta { margin: 0.9rem 0 0.35rem; font-size: 0.95rem; }
 .campo-falta { font-size: 0.9rem; line-height: 1.5; color: #ff9d8a; }
 .form-group [aria-invalid="true"] { border-color: #ff9d8a; }
 .cz-block .btn-submit { justify-content: center; }

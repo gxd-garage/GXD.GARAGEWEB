@@ -16,8 +16,9 @@
   "zona": "la Región Metropolitana",
   "entrega": "Envíos a toda la Región Metropolitana y a regiones, o retiro coordinado en nuestro taller en Talagante.",
   "plazo_simple": "desde 5 días hábiles",
+  "respuesta": "Respondemos el mismo día, de lunes a domingo",
   "codigo_postal": "9670000",
-  "horario": "Lunes a viernes de 10:00 a 19:00",
+  "horario": "Lunes a domingo de 10:00 a 19:00",
   "colores_por_defecto": [
     "Negro",
     "Blanco",
