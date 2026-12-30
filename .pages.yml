@@ -154,6 +154,10 @@ content:
           multiple:
             max: 6
           extensions: [jpg, jpeg, png, webp]
+      - name: imagen_referencial
+        label: La imagen es referencial
+        type: boolean
+        description: Actívalo si la imagen es un render o modelo 3D y no una foto del trabajo real.
       - name: imagen_alt
         label: Descripción de la foto principal (opcional)
         type: string

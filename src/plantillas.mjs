@@ -325,7 +325,7 @@ export function tarjetaProducto(sitio, p) {
     : normal;
   return `<article class="product-card fade-up${disp?.agotado ? " is-agotado" : ""}" data-sub="${esc(slug(p.subcategoria || ""))}"${disp?.cls === "ok" ? ' data-stock="1"' : ""} data-q="${esc(buscar)}"${of && of.hasta ? ` data-oferta-hasta="${of.hasta}"` : ""}>
   <a class="product-link" href="${urlProducto(p)}">
-    <div class="product-img">${img ? `<img ${foto(img, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(p.imagen_alt || `${p.titulo} - ${sitio.nombre}`)}" loading="lazy" decoding="async">` : marcador(g, etiqueta)}${of ? `<span class="badge-oferta solo-oferta">${esc(of.texto)}</span>` : ""}${disp && disp.cls !== "pedido" ? `<span class="badge-stock ${disp.cls}">${esc(disp.txt)}</span>` : ""}</div>
+    <div class="product-img">${img ? `<img ${foto(img, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(p.imagen_alt || `${p.titulo} - ${sitio.nombre}`)}" loading="lazy" decoding="async">${p.imagen_referencial ? `<span class="img-ref">Imagen referencial</span>` : ""}` : marcador(g, etiqueta)}${of ? `<span class="badge-oferta solo-oferta">${esc(of.texto)}</span>` : ""}${disp && disp.cls !== "pedido" ? `<span class="badge-stock ${disp.cls}">${esc(disp.txt)}</span>` : ""}</div>
     <div class="product-body">
       <span class="product-cat">${esc(g.nombre)}${etiqueta ? ` · ${esc(etiqueta)}` : ""}</span>
       <h3 class="product-name">${esc(p.titulo)}</h3>
@@ -1026,7 +1026,7 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
     ...(offers ? { offers } : {}),
   };
   const galeria = p.imagenes.length
-    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.imagen_alt || p.titulo)}" decoding="async"></div>
+    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.imagen_alt || p.titulo)}" decoding="async">${p.imagen_referencial ? `<span class="img-ref">Imagen referencial</span>` : ""}</div>
        ${p.imagenes.length > 1 ? `<div class="thumbs">${p.imagenes.map((src, i) => `<button class="thumb" type="button" data-src="${esc(src)}" data-srcset="${esc(srcsetDe(src))}" aria-label="Ver foto ${i + 1}" aria-current="${i === 0}"><img ${foto(src, "120px")} alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}`
     : `<div class="gallery-main ph-grande">${marcador(g, p.subcategoria || p.etiqueta)}</div>`;
   const selector = colores.length ? `<fieldset class="color-pick">

@@ -674,5 +674,27 @@
     "/media/opt/repuesto-auto-pieza-1226.webp"
    ]
   ]
+ },
+ "/media/tapa-de-llanta-personalizada.jpg": {
+  "w": 1600,
+  "h": 1200,
+  "webp": [
+   [
+    480,
+    "/media/opt/tapa-de-llanta-personalizada-480.webp"
+   ],
+   [
+    800,
+    "/media/opt/tapa-de-llanta-personalizada-800.webp"
+   ],
+   [
+    1200,
+    "/media/opt/tapa-de-llanta-personalizada-1200.webp"
+   ],
+   [
+    1600,
+    "/media/opt/tapa-de-llanta-personalizada-1600.webp"
+   ]
+  ]
  }
 }

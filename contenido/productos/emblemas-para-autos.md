@@ -49,4 +49,6 @@ Los emblemas del auto se quiebran, se despegan o se pierden con el lavado y el s
 
 ¿Tienes una camioneta clásica? Mira el [emblema Cheyenne 10 para Chevrolet C10](/impresion-3d/emblema-chevrolet-c10-cheyenne/).
 
+¿Se te perdió una tapa de llanta? Hacemos [tapas de llanta personalizadas](/impresion-3d/tapas-de-llanta-personalizadas/) con tu logo.
+
 ¿Necesitas otra pieza del auto? Revisa [qué repuestos de auto se pueden imprimir en 3D](/blog/repuestos-de-auto-impresos-en-3d/).

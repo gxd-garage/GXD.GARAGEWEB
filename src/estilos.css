@@ -1231,3 +1231,4 @@ html:not(.js) .hero-fotos .hf:first-child { opacity: 1; visibility: visible; }
 .product-price.ejemplo small { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--dim); }
 .color-fijo { font-size: 1rem; color: var(--white); }
 .color-fijo .product-cat { margin-right: 0.6rem; }
+.img-ref { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgba(10,10,10,0.82); color: #f5f5f0; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; padding: 0.3rem 0.6rem; }
