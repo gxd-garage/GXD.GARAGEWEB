@@ -5,6 +5,7 @@ seccion: Productos
 subcategoria: Hogar y repuestos varios
 etiqueta: Hogar
 resumen: Deja tu casco colgado, ordenado y siempre a mano. Se fija a la pared con dos tornillos y lo fabricamos en el color que elijas.
+imagen_referencial: true
 imagenes:
   - /media/colgador-casco.jpg
   - /media/colgador-casco-detalle.jpg

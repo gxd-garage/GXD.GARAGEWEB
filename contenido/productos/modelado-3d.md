@@ -5,6 +5,7 @@ seccion: Hecho a medida
 subcategoria: Prototipos y modelado
 etiqueta: Modelado
 resumen: Transformamos tu idea, un boceto o una pieza existente en un modelo 3D listo para imprimir o fabricar.
+imagen_referencial: true
 imagenes:
   - /media/colgador-casco.jpg
 detalles:
