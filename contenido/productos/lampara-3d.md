@@ -5,6 +5,7 @@ seccion: Productos
 subcategoria: Lámparas y decoración
 etiqueta: Lámparas
 resumen: Lámparas diseñadas e impresas en 3D a tu medida. Tú eliges la forma, el tamaño y el color, y la luz se filtra suave y cálida por sus capas.
+imagen_referencial: true
 imagenes:
   - /media/lampara-portada.jpg
   - /media/lampara-textura.jpg

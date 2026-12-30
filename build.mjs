@@ -125,7 +125,7 @@ const portafolio = leerColeccion("contenido/portafolio")
     if (!d.titulo) { avisos.push(`${archivo}: falta el nombre del trabajo, no se publicó`); return null; }
     let categoria = d.categoria ? String(d.categoria).trim() : T.CATEGORIAS[0];
     if (!T.CATEGORIAS.includes(categoria)) categoria = T.CATEGORIAS[0];
-    const w = { slug, titulo: String(d.titulo), categoria, imagen: ruta(d.imagen), orden: numero(d.orden) ?? 100, publicado: d.publicado !== false };
+    const w = { slug, titulo: String(d.titulo), categoria, imagen: ruta(d.imagen), imagen_referencial: d.imagen_referencial === true, orden: numero(d.orden) ?? 100, publicado: d.publicado !== false };
     // "Caso real": página propia con la historia del trabajo (se publica si está marcado y tiene resumen e historia)
     if (d.caso === true) {
       if (!d.resumen || !String(cuerpo || "").trim()) avisos.push(`${archivo}: está marcado como caso real, pero le falta el resumen o la historia; no se publicó la página`);

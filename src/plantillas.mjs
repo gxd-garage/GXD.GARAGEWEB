@@ -298,7 +298,7 @@ const cabecera = (label, t1, t2, desc) => `<div class="section-header fade-up">
     ${desc ? `<p class="section-desc">${desc}</p>` : ""}
   </div>`;
 const heroInterior = (items, label, t1, t2, desc, extra = "", banner = "") => `<header class="page-hero${banner ? " con-banner" : ""}">
-  ${banner ? `<div class="hero-banner" aria-hidden="true"><img ${foto(banner, "100vw")} alt="" fetchpriority="high" decoding="async"></div>` : ""}
+  ${banner ? `<div class="hero-banner" aria-hidden="true"><img ${foto(banner, "100vw")} alt="" fetchpriority="high" decoding="async">${/banner-impresion-3d/.test(banner) ? `<span class="img-ref der">Imagen referencial</span>` : ""}</div>` : ""}
   <div class="hero-grid-lines" aria-hidden="true"></div>
   ${migas(items)}
   <p class="section-label">${label}</p>
@@ -355,7 +355,7 @@ export function tarjetaPost(a, destacado = false) {
 
 function tarjetaPortafolio(w) {
   return `<figure class="portfolio-card fade-up" data-cat="${esc(slug(w.categoria))}" tabindex="0">
-  ${w.imagen ? `<img class="portfolio-card-img" ${foto(w.imagen, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(w.titulo)}" loading="lazy" decoding="async">` : `<div class="portfolio-card-content"><div class="p-card-visual">${esc(grupo(w.categoria).abrev)}</div></div>`}
+  ${w.imagen ? `<img class="portfolio-card-img" ${foto(w.imagen, "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")} alt="${esc(w.titulo)}" loading="lazy" decoding="async">${w.imagen_referencial ? `<span class="img-ref">Imagen referencial</span>` : ""}` : `<div class="portfolio-card-content"><div class="p-card-visual">${esc(grupo(w.categoria).abrev)}</div></div>`}
   <figcaption class="portfolio-card-overlay"><div class="p-card-category">${esc(w.categoria)}${w.caso ? " · caso real" : ""}</div><div class="p-card-title">${esc(w.titulo)}</div>${w.caso ? `<div class="p-card-link-txt">Ver el caso →</div>` : ""}</figcaption>
   ${w.caso ? `<a class="p-card-link" href="/casos/${esc(w.slug)}/" aria-label="Ver el caso: ${esc(w.titulo)}"></a>` : ""}
 </figure>`;

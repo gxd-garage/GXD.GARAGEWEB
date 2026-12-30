@@ -234,6 +234,10 @@ content:
         description: "Foto real del trabajo terminado. Tamaño ideal 1600 × 1200 px, horizontal 4:3 (mínimo 1200 × 900). JPG o WebP de menos de 500 KB. Deja el trabajo al centro: los bordes pueden recortarse un poco."
         options:
           extensions: [jpg, jpeg, png, webp]
+      - name: imagen_referencial
+        label: La imagen es referencial
+        type: boolean
+        description: Actívalo si la imagen es un render o un mockup y no una foto del trabajo.
       - name: orden
         label: Orden
         type: number
