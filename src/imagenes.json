@@ -134,8 +134,8 @@
   ]
  },
  "/media/colgador-casco-detalle.jpg": {
-  "w": 1024,
-  "h": 768,
+  "w": 1600,
+  "h": 1200,
   "webp": [
    [
     480,
@@ -146,14 +146,18 @@
     "/media/opt/colgador-casco-detalle-800.webp"
    ],
    [
-    1024,
-    "/media/opt/colgador-casco-detalle-1024.webp"
+    1200,
+    "/media/opt/colgador-casco-detalle-1200.webp"
+   ],
+   [
+    1600,
+    "/media/opt/colgador-casco-detalle-1600.webp"
    ]
   ]
  },
  "/media/colgador-casco.jpg": {
-  "w": 1024,
-  "h": 768,
+  "w": 1600,
+  "h": 1200,
   "webp": [
    [
     480,
@@ -164,8 +168,12 @@
     "/media/opt/colgador-casco-800.webp"
    ],
    [
-    1024,
-    "/media/opt/colgador-casco-1024.webp"
+    1200,
+    "/media/opt/colgador-casco-1200.webp"
+   ],
+   [
+    1600,
+    "/media/opt/colgador-casco-1600.webp"
    ]
   ]
  },
@@ -614,8 +622,8 @@
   ]
  },
  "/media/letrero-3d-sg-autos.jpg": {
-  "w": 1287,
-  "h": 965,
+  "w": 1600,
+  "h": 1200,
   "webp": [
    [
     480,
@@ -630,8 +638,8 @@
     "/media/opt/letrero-3d-sg-autos-1200.webp"
    ],
    [
-    1287,
-    "/media/opt/letrero-3d-sg-autos-1287.webp"
+    1600,
+    "/media/opt/letrero-3d-sg-autos-1600.webp"
    ]
   ]
  },
@@ -654,8 +662,8 @@
   ]
  },
  "/media/repuesto-auto-pieza.jpg": {
-  "w": 1226,
-  "h": 920,
+  "w": 1600,
+  "h": 1200,
   "webp": [
    [
     480,
@@ -670,8 +678,8 @@
     "/media/opt/repuesto-auto-pieza-1200.webp"
    ],
    [
-    1226,
-    "/media/opt/repuesto-auto-pieza-1226.webp"
+    1600,
+    "/media/opt/repuesto-auto-pieza-1600.webp"
    ]
   ]
  },
