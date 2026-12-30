@@ -10,3 +10,7 @@
 # El feed del blog es para lectores RSS, no para aparecer en Google
 /blog/rss.xml
   X-Robots-Tag: noindex
+
+# Imágenes que Metricool toma para publicar en redes: no van a Google
+/redes/*
+  X-Robots-Tag: noindex
