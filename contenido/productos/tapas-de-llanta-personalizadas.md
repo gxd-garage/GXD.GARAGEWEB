@@ -6,9 +6,12 @@ subcategoria: Repuestos para autos
 etiqueta: Repuestos
 resumen: Tapas para el centro de la llanta con tu logo en relieve, impresas en 3D en ASA o ABS. Se hacen a medida según tu tapa de muestra, por unidad o en juego de 4.
 imagenes:
+  - /media/tapa-de-llanta-instalada.jpg
   - /media/tapa-de-llanta-personalizada.jpg
-imagen_alt: "Tapa de llanta negra con logo GXD en relieve, imagen referencial en 3D"
-imagen_referencial: true
+imagen_alt: "Tapa de llanta negra con logo GXD impresa en 3D, instalada en un auto"
+imagen_referencial: false
+fotos_referenciales:
+  - /media/tapa-de-llanta-personalizada.jpg
 tipo_venta: Hecho a pedido
 precio_visible: false
 ocultar_colores: true
@@ -45,4 +48,4 @@ Las tapas de llanta se pierden o se quiebran, y encontrar una igual cuesta. En G
 
 Para fabricarla necesitamos la tapa de muestra en el taller. Puedes traerla coordinando antes o enviarla.
 
-La imagen es referencial: es un modelo 3D con nuestro logo. ¿Buscas otra pieza? Mira los [emblemas personalizados](/impresion-3d/emblemas-personalizados/) o los [repuestos a medida](/impresion-3d/repuesto-a-medida/).
+La primera foto es una tapa que hicimos con nuestro logo, ya instalada (la llanta y el auto están retocados). La segunda imagen es referencial: es el modelo 3D. ¿Buscas otra pieza? Mira los [emblemas personalizados](/impresion-3d/emblemas-personalizados/) o los [repuestos a medida](/impresion-3d/repuesto-a-medida/).

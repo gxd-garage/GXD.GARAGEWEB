@@ -1025,9 +1025,10 @@ export function paginaProducto({ sitio, p, relacionados, casos = [] }) {
     ...(p.imagenes.length ? { image: p.imagenes.map(abs) } : {}),
     ...(offers ? { offers } : {}),
   };
+  const esRef = (i) => (p.fotos_referenciales || []).includes(p.imagenes[i]) || (p.imagen_referencial && i === 0);
   const galeria = p.imagenes.length
-    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.imagen_alt || p.titulo)}" decoding="async">${p.imagen_referencial ? `<span class="img-ref">Imagen referencial</span>` : ""}</div>
-       ${p.imagenes.length > 1 ? `<div class="thumbs">${p.imagenes.map((src, i) => `<button class="thumb" type="button" data-src="${esc(src)}" data-srcset="${esc(srcsetDe(src))}" aria-label="Ver foto ${i + 1}" aria-current="${i === 0}"><img ${foto(src, "120px")} alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}`
+    ? `<div class="gallery-main"><img id="foto" ${foto(p.imagenes[0], "(max-width: 900px) 100vw, 55vw")} alt="${esc(p.imagen_alt || p.titulo)}" decoding="async">${p.imagenes.some((_, i) => esRef(i)) ? `<span class="img-ref" id="foto-ref"${esRef(0) ? "" : " hidden"}>Imagen referencial</span>` : ""}</div>
+       ${p.imagenes.length > 1 ? `<div class="thumbs">${p.imagenes.map((src, i) => `<button class="thumb" type="button" data-src="${esc(src)}" data-srcset="${esc(srcsetDe(src))}" data-alt="${esc(i === 0 ? p.imagen_alt || p.titulo : `${p.titulo}, foto ${i + 1}${esRef(i) ? ", imagen referencial" : ""}`)}"${esRef(i) ? " data-ref" : ""} aria-label="Ver foto ${i + 1}${esRef(i) ? ", imagen referencial" : ""}" aria-current="${i === 0}"><img ${foto(src, "120px")} alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}`
     : `<div class="gallery-main ph-grande">${marcador(g, p.subcategoria || p.etiqueta)}</div>`;
   const selector = colores.length ? `<fieldset class="color-pick">
         <legend>Color: <b data-color-nombre>${esc(colores[0])}</b>${colores.length > 1 ? ` <span>· ${colores.length} disponibles</span>` : ""}</legend>

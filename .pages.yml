@@ -158,6 +158,13 @@ content:
         label: La imagen es referencial
         type: boolean
         description: Actívalo si la imagen es un render o modelo 3D y no una foto del trabajo real.
+      - name: fotos_referenciales
+        label: Otras fotos que son referenciales
+        type: image
+        description: "Elige aquí las fotos secundarias que son un render o modelo 3D. Al verlas aparece el aviso Imagen referencial."
+        options:
+          multiple:
+            max: 6
       - name: imagen_alt
         label: Descripción de la foto principal (opcional)
         type: string

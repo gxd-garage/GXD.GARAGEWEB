@@ -683,6 +683,28 @@
    ]
   ]
  },
+ "/media/tapa-de-llanta-instalada.jpg": {
+  "w": 1600,
+  "h": 1200,
+  "webp": [
+   [
+    480,
+    "/media/opt/tapa-de-llanta-instalada-480.webp"
+   ],
+   [
+    800,
+    "/media/opt/tapa-de-llanta-instalada-800.webp"
+   ],
+   [
+    1200,
+    "/media/opt/tapa-de-llanta-instalada-1200.webp"
+   ],
+   [
+    1600,
+    "/media/opt/tapa-de-llanta-instalada-1600.webp"
+   ]
+  ]
+ },
  "/media/tapa-de-llanta-personalizada.jpg": {
   "w": 1600,
   "h": 1200,

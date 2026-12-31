@@ -116,7 +116,9 @@
   var foto = document.getElementById("foto");
   document.querySelectorAll(".thumb").forEach(function (b, _, all) {
     b.addEventListener("click", function () {
-      if (foto) { foto.srcset = b.dataset.srcset || ""; foto.src = b.dataset.src; }
+      if (foto) { foto.srcset = b.dataset.srcset || ""; foto.src = b.dataset.src; if (b.dataset.alt) foto.alt = b.dataset.alt; }
+      var ref = document.getElementById("foto-ref");
+      if (ref) ref.hidden = !b.hasAttribute("data-ref");
       all.forEach(function (x) { x.setAttribute("aria-current", String(x === b)); });
     });
   });

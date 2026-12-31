@@ -94,7 +94,7 @@ const productos = leerColeccion("contenido/productos")
       compatibilidad: lista(d.compatibilidad).map(String).map((s) => s.trim()).filter(Boolean),
       destacado: d.destacado === true, orden: numero(d.orden) ?? 100,
       precio_ejemplo: d.precio_ejemplo && d.precio_ejemplo.pieza && numero(d.precio_ejemplo.valor) > 0 ? { pieza: String(d.precio_ejemplo.pieza).trim(), valor: numero(d.precio_ejemplo.valor), color: String(d.precio_ejemplo.color || "").trim() } : null,
-      imagen_referencial: d.imagen_referencial === true, precio_fijo: d.precio_fijo === true, color_fijo: d.color_fijo ? String(d.color_fijo).trim() : "",
+      imagen_referencial: d.imagen_referencial === true, fotos_referenciales: lista(d.fotos_referenciales).map(ruta).filter(Boolean), precio_fijo: d.precio_fijo === true, color_fijo: d.color_fijo ? String(d.color_fijo).trim() : "",
       imagen_alt: d.imagen_alt ? String(d.imagen_alt).trim() : "", seo_titulo: d.seo_titulo ? String(d.seo_titulo).trim() : "", seo_descripcion: d.seo_descripcion ? String(d.seo_descripcion).trim() : "",
       preguntas: lista(d.preguntas).filter((q) => q && q.pregunta && q.respuesta).map((q) => ({ pregunta: String(q.pregunta).trim(), respuesta: String(q.respuesta).trim() })),
       por_mayor_modo: ["Sí", "No"].includes(String(d.por_mayor || "").trim()) ? String(d.por_mayor).trim() : "Automático",
